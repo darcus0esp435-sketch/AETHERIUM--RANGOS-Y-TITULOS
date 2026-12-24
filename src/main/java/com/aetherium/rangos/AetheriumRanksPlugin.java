@@ -7,6 +7,7 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
     private RankService rankService;
     private TeamOrderService teamOrderService;
     private PvpColiseumService pvpColiseumService;
+    private GuildService guildService;
 
     @Override
     public void onEnable() {
@@ -17,6 +18,8 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
         this.teamOrderService.load();
         this.pvpColiseumService = new PvpColiseumService(this);
         this.pvpColiseumService.load();
+        this.guildService = new GuildService(this);
+        this.guildService.load();
 
         RankCommands commands = new RankCommands(this, rankService);
         registerCommand("rangos", commands);
@@ -26,13 +29,14 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
         ColiseumCommands coliseumCommands = new ColiseumCommands(this, pvpColiseumService);
         registerCommand("coliseo", coliseumCommands);
         registerCommand("coliseoadmin", coliseumCommands);
+        registerCommand("gremio", new GuildCommand(this, guildService));
 
         getServer().getPluginManager().registerEvents(new RankListener(this, rankService), this);
         getServer().getPluginManager().registerEvents(new ColiseumListener(pvpColiseumService), this);
         getServer().getScheduler().runTaskTimer(this, pvpColiseumService::settleExpiredSeason, 1200L, 1200L);
         getServer().getScheduler().runTaskLater(this, pvpColiseumService::reloadEconomy, 40L);
 
-        getLogger().info("AETHERIUM-RANGOS-Y-TITULOS habilitado. Heraldos, jerarquia del equipo y Coliseo PvP independientes.");
+        getLogger().info("AETHERIUM-RANGOS-Y-TITULOS habilitado. Heraldos, equipo, Coliseo PvP y gremios.");
     }
 
     private void registerCommand(String name, org.bukkit.command.CommandExecutor executor) {
@@ -50,11 +54,13 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
         if (rankService != null) rankService.save();
         if (teamOrderService != null) teamOrderService.save();
         if (pvpColiseumService != null) pvpColiseumService.save();
+        if (guildService != null) guildService.save();
     }
 
     public RankService getRankService() { return rankService; }
     public TeamOrderService getTeamOrderService() { return teamOrderService; }
     public PvpColiseumService getPvpColiseumService() { return pvpColiseumService; }
+    public GuildService getGuildService() { return guildService; }
 
     public static String color(String text) {
         return org.bukkit.ChatColor.translateAlternateColorCodes('&', text == null ? "" : text);
