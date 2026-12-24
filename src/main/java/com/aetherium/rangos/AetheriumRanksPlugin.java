@@ -14,6 +14,11 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        getConfig().addDefault("artisans.thresholds", java.util.List.of(0, 100, 300, 600, 1000, 1500, 2200, 3000));
+        getConfig().addDefault("artisans.daily-xp-cap", 200);
+        getConfig().addDefault("artisans.show-progress-messages", true);
+        getConfig().options().copyDefaults(true);
+        saveConfig();
         if (!new java.io.File(getDataFolder(), "announcements.yml").exists()) {
             saveResource("announcements.yml", false);
         }
