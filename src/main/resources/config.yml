@@ -76,3 +76,11 @@ coliseum:
     items-enabled: true
     money-enabled: true
     money-requires-vault: true
+
+# Progresión de especializaciones artesanales.
+# Umbrales acumulados para los niveles 1 a 8. El nivel 1 se obtiene al ganar la primera EXP.
+# Se pueden ajustar sin tocar el código.
+artisans:
+  thresholds: [0, 100, 300, 600, 1000, 1500, 2200, 3000]
+  daily-xp-cap: 200
+  show-progress-messages: true
