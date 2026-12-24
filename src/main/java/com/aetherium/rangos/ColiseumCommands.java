@@ -18,6 +18,12 @@ public final class ColiseumCommands implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (command.getName().equalsIgnoreCase("coliseoadmin")) return admin(sender, args);
+        if (command.getName().equalsIgnoreCase("cyl")) {
+            String[] cylinderArgs = new String[args.length + 1];
+            cylinderArgs[0] = "cyl";
+            System.arraycopy(args, 0, cylinderArgs, 1, args.length);
+            return admin(sender, cylinderArgs);
+        }
         if (!(sender instanceof Player player)) {
             sender.sendMessage("Este comando solo puede usarlo un jugador.");
             return true;
@@ -100,13 +106,41 @@ public final class ColiseumCommands implements CommandExecutor, TabCompleter {
             return true;
         }
         if (args.length == 0) {
-            sender.sendMessage(AetheriumRanksPlugin.color("&e/coliseoadmin pos1|pos2|activar"));
+            sender.sendMessage(AetheriumRanksPlugin.color("&e/coliseoadmin pos1|pos2|cyl <radio> <alto> [arriba|abajo|centrado]|activar"));
             return true;
         }
         switch (args[0].toLowerCase(Locale.ROOT)) {
             case "pos1", "pos2" -> {
                 coliseum.setRegionCorner(args[0], player.getLocation());
                 player.sendMessage(AetheriumRanksPlugin.color("&a" + args[0] + " guardada en " + player.getWorld().getName() + ". Define la otra esquina y luego usa /coliseoadmin activar."));
+            }
+            case "cyl", "cilindro" -> {
+                if (args.length < 3 || args.length > 4) {
+                    player.sendMessage(AetheriumRanksPlugin.color("&eUsa: &f/coliseoadmin cyl <radio> <alto> [arriba|abajo|centrado]"));
+                    player.sendMessage(AetheriumRanksPlugin.color("&7También puedes usar: &f/cyl <radio> <alto> [arriba|abajo|centrado]"));
+                    return true;
+                }
+                int radius;
+                int height;
+                try {
+                    radius = Integer.parseInt(args[1]);
+                    height = Integer.parseInt(args[2]);
+                } catch (NumberFormatException ex) {
+                    player.sendMessage(AetheriumRanksPlugin.color("&cEl radio y la altura deben ser números enteros."));
+                    return true;
+                }
+                String direction = args.length == 4 ? args[3].toLowerCase(Locale.ROOT) : "arriba";
+                if (!java.util.Set.of("arriba", "abajo", "centrado").contains(direction)) {
+                    player.sendMessage(AetheriumRanksPlugin.color("&cDirección inválida. Usa arriba, abajo o centrado."));
+                    return true;
+                }
+                if (!coliseum.setCylinder(player.getLocation(), radius, height, direction)) {
+                    player.sendMessage(AetheriumRanksPlugin.color("&cNo se pudo crear el cilindro. Radio: 1-500; altura: 1-384; revisa los límites del mundo."));
+                    return true;
+                }
+                player.sendMessage(AetheriumRanksPlugin.color("&aCilindro PvP definido alrededor de tu posición: &fradio " + radius
+                        + " &ay &faltura " + height + " &a(" + direction + ")."));
+                player.sendMessage(AetheriumRanksPlugin.color("&eLa zona quedó desactivada mientras se define. Ejecuta &f/coliseoadmin activar &epara habilitarla."));
             }
             case "activar" -> {
                 if (coliseum.enableRegion()) player.sendMessage(AetheriumRanksPlugin.color("&aZona oficial del Coliseo activada."));
@@ -117,7 +151,7 @@ public final class ColiseumCommands implements CommandExecutor, TabCompleter {
                 plugin.saveConfig();
                 player.sendMessage(AetheriumRanksPlugin.color("&eZona PvP del Coliseo desactivada."));
             }
-            default -> player.sendMessage(AetheriumRanksPlugin.color("&e/coliseoadmin pos1|pos2|activar|desactivar"));
+            default -> player.sendMessage(AetheriumRanksPlugin.color("&e/coliseoadmin pos1|pos2|cyl <radio> <alto> [arriba|abajo|centrado]|activar|desactivar"));
         }
         return true;
     }
@@ -134,7 +168,8 @@ public final class ColiseumCommands implements CommandExecutor, TabCompleter {
     @Override
     public java.util.List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (command.getName().equalsIgnoreCase("coliseoadmin")) {
-            if (args.length == 1) return java.util.List.of("pos1", "pos2", "activar", "desactivar");
+            if (args.length == 1) return java.util.List.of("pos1", "pos2", "cyl", "activar", "desactivar");
+            if (args.length == 4 && args[0].equalsIgnoreCase("cyl")) return java.util.List.of("arriba", "abajo", "centrado");
             return java.util.List.of();
         }
         if (args.length == 1) return java.util.List.of("perfil", "top", "tributo", "cobrar", "ayuda");
