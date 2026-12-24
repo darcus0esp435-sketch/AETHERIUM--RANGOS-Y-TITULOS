@@ -266,3 +266,100 @@ announcements:
       - "&e¡AETHERIUM reconoce su progreso!"
       - "&8&m---------------------------------------------"
 
+  recluta_reconocido:
+    description: "Reconocimiento al jugador que inicia su servicio militar como Recluta."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL PRIMER JURAMENTO ༻"
+      - ""
+      - "&d%player% &fha sido aceptado en las filas militares de AETHERIUM con el rango de &6Recluta&f."
+      - "&7Hoy comienza su formación. Aprenderá disciplina, obediencia y el valor de proteger a quienes dependen de su guardia."
+      - ""
+      - "&eTodo gran defensor comienza dando el primer paso."
+      - "&8&m---------------------------------------------"
+
+  soldado_reconocido:
+    description: "Reconocimiento al jugador que alcanza el rango militar de Soldado."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ UN NUEVO DEFENSOR ༻"
+      - ""
+      - "&d%player% &fha demostrado la preparación necesaria para convertirse en &6Soldado&f."
+      - "&7Deja atrás sus primeros días de instrucción y asume el deber de defender a los habitantes y territorios de AETHERIUM."
+      - ""
+      - "&eQue su valor nunca se aparte de su deber."
+      - "&8&m---------------------------------------------"
+
+  cabo_reconocido:
+    description: "Reconocimiento al jugador que alcanza el rango militar de Cabo."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ UN GUÍA ENTRE LAS FILAS ༻"
+      - ""
+      - "&d%player% &fha ascendido al rango de &6Cabo&f."
+      - "&7Su experiencia y conducta le permiten guiar a otros soldados, transmitir disciplina y mantener firme la unidad de su escuadra."
+      - ""
+      - "&eEl ejemplo también es una forma de liderazgo."
+      - "&8&m---------------------------------------------"
+
+  sargento_reconocido:
+    description: "Reconocimiento al jugador que alcanza el rango militar de Sargento."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ LA DISCIPLINA DE LAS TROPAS ༻"
+      - ""
+      - "&d%player% &fha sido ascendido a &6Sargento&f."
+      - "&7Su constancia y capacidad para mantener el orden han demostrado que puede asumir mayores responsabilidades dentro de las tropas."
+      - ""
+      - "&eDonde hay disciplina, una unidad permanece firme."
+      - "&8&m---------------------------------------------"
+
+  teniente_reconocido:
+    description: "Reconocimiento al jugador que alcanza el rango militar de Teniente."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ AL MANDO DE LA VANGUARDIA ༻"
+      - ""
+      - "&d%player% &fha alcanzado el rango de &6Teniente&f."
+      - "&7Se le confía el liderazgo de una unidad y la responsabilidad de coordinar a quienes avanzan bajo su mando."
+      - ""
+      - "&eQue sus decisiones protejan a quienes siguen sus órdenes."
+      - "&8&m---------------------------------------------"
+
+  capitan_reconocido:
+    description: "Reconocimiento al jugador que alcanza el rango militar de Capitán."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL LÍDER DE UNA COMPAÑÍA ༻"
+      - ""
+      - "&d%player% &fha sido reconocido con el rango de &6Capitán&f."
+      - "&7Desde este momento podrá dirigir una compañía, organizar sus fuerzas y responder por la preparación y conducta de sus integrantes."
+      - ""
+      - "&eEl mando se demuestra cuidando de quienes sirven bajo él."
+      - "&8&m---------------------------------------------"
+
+  comandante_reconocido:
+    description: "Reconocimiento al jugador que alcanza el rango militar de Comandante."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ ESTRATEGA DE LOS EJÉRCITOS ༻"
+      - ""
+      - "&d%player% &fha ascendido al rango de &6Comandante&f."
+      - "&7Su visión, experiencia y capacidad de coordinación le permiten dirigir grandes fuerzas y preparar estrategias para la defensa de sus dominios."
+      - ""
+      - "&eLa fuerza de un ejército también nace de la inteligencia de quien lo guía."
+      - "&8&m---------------------------------------------"
+
+  general_reconocido:
+    description: "Reconocimiento al jugador que alcanza el máximo rango de la jerarquía militar: General."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ LA ESPADA DEL REINO ༻"
+      - ""
+      - "&d%player% &fha sido elevado al rango de &6&lGeneral&f, la máxima distinción de la jerarquía militar."
+      - "&7Se le reconoce la responsabilidad de dirigir los ejércitos, coordinar a sus comandantes y velar por la seguridad de las fuerzas bajo su autoridad."
+      - ""
+      - "&fEste rango no concede nobleza ni poder sobre las coronas. Su autoridad nace del mando militar y del deber de servir."
+      - ""
+      - "&eQue su estrategia preserve AETHERIUM y que su liderazgo esté a la altura de su juramento."
+      - "&8&m---------------------------------------------"
