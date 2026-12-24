@@ -75,7 +75,7 @@ public final class TeamOrderService {
 
     public void log(String action, UUID target, String targetName, String actor, String reason, String from, String to) {
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(disciplineFile);
-        List<Map<String, Object>> entries = new ArrayList<>(yaml.getMapList("history"));
+        List<Map<?, ?>> entries = new ArrayList<>(yaml.getMapList("history"));
         Map<String, Object> entry = new LinkedHashMap<>();
         entry.put("timestamp", Instant.now().toString());
         entry.put("action", action);
