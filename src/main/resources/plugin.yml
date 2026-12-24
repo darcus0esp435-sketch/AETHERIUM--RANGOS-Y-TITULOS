@@ -37,6 +37,9 @@ commands:
     description: Publica anuncios oficiales y mensajes de rangos de AETHERIUM.
     usage: /anuncios <lista|enviar|texto|recargar>
     permission: aetherium.announcements.admin
+  artesano:
+    description: Consulta el progreso de tus especializaciones artesanales.
+    usage: /artesano [perfil [jugador]|oficios]
 permissions:
   aetherium.rangos.admin:
     description: Administra los rangos honorificos y titulos sociales.
