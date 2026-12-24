@@ -43,14 +43,21 @@ messages:
   player-not-found: "&cJugador no encontrado."
   no-permission: "&cNo tienes permiso para hacer eso."
 
-# Coliseo PvP: la zona debe configurarse con /coliseoadmin pos1, pos2 y activar.
-# Solo cuentan muertes entre jugadores dentro de este cubo y en este mundo.
+# Coliseo PvP: región rectangular (pos1/pos2) o circular (cyl).
+# El cilindro usa radio horizontal y límites verticales min-y/max-y.
 coliseum:
   region:
     enabled: false
+    shape: "CUBOID"
     world: ""
     pos1: {}
     pos2: {}
+    cylinder:
+      center-x: 0
+      center-z: 0
+      radius: 0
+      min-y: 0
+      max-y: 0
   anti-farm:
     max-kills-per-opponent: 3
     window-milliseconds: 3600000
