@@ -3,7 +3,7 @@ version: '${version}'
 main: com.aetherium.rangos.AetheriumRanksPlugin
 api-version: '1.21'
 author: Aevian
-description: Heraldos, jerarquia del equipo, Coliseo PvP y gremios de AETHERIUM.
+description: Heraldos, jerarquia del equipo, Coliseo PvP, gremios y anuncios de AETHERIUM.
 softdepend: [Vault]
 commands:
   rangos:
@@ -33,6 +33,10 @@ commands:
   gremio:
     description: Crea y administra gremios y sus jerarquias internas.
     usage: /gremio <crear|invitar|aceptar|rechazar|info|miembros|ascender|degradar|expulsar|transferir|salir|disolver|ayuda>
+  anuncios:
+    description: Publica anuncios oficiales y mensajes de rangos de AETHERIUM.
+    usage: /anuncios <lista|enviar|texto|recargar>
+    permission: aetherium.announcements.admin
 permissions:
   aetherium.rangos.admin:
     description: Administra los rangos honorificos y titulos sociales.
@@ -45,4 +49,7 @@ permissions:
     default: op
   aetherium.coliseum.admin:
     description: Configura la region de combate del Coliseo.
+    default: op
+  aetherium.announcements.admin:
+    description: Publica y administra anuncios oficiales de AETHERIUM.
     default: op
