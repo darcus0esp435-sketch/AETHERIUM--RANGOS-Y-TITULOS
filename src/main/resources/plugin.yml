@@ -3,16 +3,20 @@ version: '${version}'
 main: com.aetherium.rangos.AetheriumRanksPlugin
 api-version: '1.21'
 author: Aevian
-description: Sistema independiente de rangos honorificos y titulos sociales de AETHERIUM.
+description: Rangos honorificos, titulos sociales y jerarquia del equipo de AETHERIUM.
 commands:
   rangos:
     description: Consulta tu rango honorifico de AETHERIUM.
     usage: /rangos [ver|lista]
     aliases: [aerangos, misrangos]
   rangoadmin:
-    description: Administracion de rangos honorificos de AETHERIUM.
+    description: Administra los rangos honorificos y titulos sociales.
     usage: /rangoadmin <dar|quitar|ver|lista> ...
     permission: aetherium.rangos.admin
+  ordenadmin:
+    description: Administra la jerarquia y disciplina del equipo de AETHERIUM.
+    usage: /ordenadmin <ascender|degradar|advertir|suspender|expulsar|ver|lista> ...
+    permission: aetherium.orden.admin
 permissions:
   aetherium.rangos.admin:
     description: Administra los rangos honorificos y titulos sociales.
@@ -20,3 +24,6 @@ permissions:
   aetherium.rangos.view:
     description: Consulta los rangos honorificos.
     default: true
+  aetherium.orden.admin:
+    description: Administra la jerarquia del equipo y sus registros disciplinarios.
+    default: op
