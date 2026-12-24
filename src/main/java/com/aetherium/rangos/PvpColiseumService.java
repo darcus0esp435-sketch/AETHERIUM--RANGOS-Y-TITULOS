@@ -113,20 +113,33 @@ public final class PvpColiseumService {
     public boolean isInside(Player player) {
         if (player == null || !plugin.getConfig().getBoolean("coliseum.region.enabled", false)) return false;
         ConfigurationSection region = plugin.getConfig().getConfigurationSection("coliseum.region");
-        if (region == null || !region.contains("pos1.x") || !region.contains("pos2.x")) return false;
-        String worldOne = region.getString("pos1.world", region.getString("world", ""));
-        String worldTwo = region.getString("pos2.world", region.getString("world", ""));
-        if (!Objects.equals(worldOne, worldTwo) || !player.getWorld().getName().equals(worldOne)) return false;
+        if (region == null) return false;
+        String worldName = region.getString("world", "");
+        if (worldName.isBlank() || !player.getWorld().getName().equals(worldName)) return false;
+        Location loc = player.getLocation();
+        int x = loc.getBlockX(), y = loc.getBlockY(), z = loc.getBlockZ();
+        String shape = region.getString("shape", "CUBOID");
+        if ("CYLINDER".equalsIgnoreCase(shape)) {
+            if (!region.contains("cylinder.center-x") || !region.contains("cylinder.center-z")
+                    || !region.contains("cylinder.radius") || !region.contains("cylinder.min-y")
+                    || !region.contains("cylinder.max-y")) return false;
+            double dx = x - region.getInt("cylinder.center-x");
+            double dz = z - region.getInt("cylinder.center-z");
+            double radius = region.getDouble("cylinder.radius");
+            return dx * dx + dz * dz <= radius * radius
+                    && y >= region.getInt("cylinder.min-y") && y <= region.getInt("cylinder.max-y");
+        }
+        if (!region.contains("pos1.x") || !region.contains("pos2.x")) return false;
+        String worldOne = region.getString("pos1.world", worldName);
+        String worldTwo = region.getString("pos2.world", worldName);
+        if (!Objects.equals(worldOne, worldTwo)) return false;
         int minX = Math.min(region.getInt("pos1.x"), region.getInt("pos2.x"));
         int maxX = Math.max(region.getInt("pos1.x"), region.getInt("pos2.x"));
         int minY = Math.min(region.getInt("pos1.y"), region.getInt("pos2.y"));
         int maxY = Math.max(region.getInt("pos1.y"), region.getInt("pos2.y"));
         int minZ = Math.min(region.getInt("pos1.z"), region.getInt("pos2.z"));
         int maxZ = Math.max(region.getInt("pos1.z"), region.getInt("pos2.z"));
-        Location loc = player.getLocation();
-        return loc.getBlockX() >= minX && loc.getBlockX() <= maxX
-                && loc.getBlockY() >= minY && loc.getBlockY() <= maxY
-                && loc.getBlockZ() >= minZ && loc.getBlockZ() <= maxZ;
+        return x >= minX && x <= maxX && y >= minY && y <= maxY && z >= minZ && z <= maxZ;
     }
 
     public String recordKill(Player killer, Player victim) {
@@ -311,6 +324,7 @@ public final class PvpColiseumService {
     public boolean setRegionCorner(String corner, Location location) {
         if (!corner.equalsIgnoreCase("pos1") && !corner.equalsIgnoreCase("pos2")) return false;
         String path = "coliseum.region." + corner;
+        plugin.getConfig().set("coliseum.region.shape", "CUBOID");
         plugin.getConfig().set(path + ".world", location.getWorld().getName());
         plugin.getConfig().set("coliseum.region.world", location.getWorld().getName());
         plugin.getConfig().set(path + ".x", location.getBlockX());
@@ -321,10 +335,47 @@ public final class PvpColiseumService {
         return true;
     }
 
+    public boolean setCylinder(Location center, int radius, int height, String direction) {
+        if (center == null || center.getWorld() == null || radius < 1 || radius > 500 || height < 1 || height > 384) return false;
+        int baseY = center.getBlockY();
+        int minY;
+        int maxY;
+        switch (direction.toLowerCase(Locale.ROOT)) {
+            case "abajo" -> { minY = baseY - height + 1; maxY = baseY; }
+            case "centrado" -> { minY = baseY - (height - 1) / 2; maxY = minY + height - 1; }
+            default -> { minY = baseY; maxY = baseY + height - 1; }
+        }
+        minY = Math.max(center.getWorld().getMinHeight(), minY);
+        maxY = Math.min(center.getWorld().getMaxHeight() - 1, maxY);
+        if (minY > maxY) return false;
+        plugin.getConfig().set("coliseum.region.enabled", false);
+        plugin.getConfig().set("coliseum.region.shape", "CYLINDER");
+        plugin.getConfig().set("coliseum.region.world", center.getWorld().getName());
+        plugin.getConfig().set("coliseum.region.cylinder.center-x", center.getBlockX());
+        plugin.getConfig().set("coliseum.region.cylinder.center-z", center.getBlockZ());
+        plugin.getConfig().set("coliseum.region.cylinder.radius", radius);
+        plugin.getConfig().set("coliseum.region.cylinder.min-y", minY);
+        plugin.getConfig().set("coliseum.region.cylinder.max-y", maxY);
+        plugin.saveConfig();
+        return true;
+    }
+
     public boolean enableRegion() {
         ConfigurationSection region = plugin.getConfig().getConfigurationSection("coliseum.region");
-        if (region == null || !region.contains("pos1.x") || !region.contains("pos2.x")
-                || !Objects.equals(region.getString("pos1.world"), region.getString("pos2.world"))) return false;
+        if (region == null) return false;
+        String shape = region.getString("shape", "CUBOID");
+        boolean valid;
+        if ("CYLINDER".equalsIgnoreCase(shape)) {
+            valid = region.contains("cylinder.center-x") && region.contains("cylinder.center-z")
+                    && region.contains("cylinder.radius") && region.getInt("cylinder.radius") >= 1
+                    && region.contains("cylinder.min-y") && region.contains("cylinder.max-y")
+                    && region.getInt("cylinder.min-y") <= region.getInt("cylinder.max-y")
+                    && !region.getString("world", "").isBlank();
+        } else {
+            valid = region.contains("pos1.x") && region.contains("pos2.x")
+                    && Objects.equals(region.getString("pos1.world"), region.getString("pos2.world"));
+        }
+        if (!valid) return false;
         plugin.getConfig().set("coliseum.region.enabled", true);
         plugin.saveConfig();
         return true;
