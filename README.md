@@ -197,3 +197,29 @@ El fundador comienza como Maestro de Gremio. Quien acepta una invitación ingres
 - `/gremio ayuda` — muestra los comandos.
 
 Esta versión implementa gestión básica de gremios y rangos internos. No incluye todavía territorios, bancos, cofres compartidos, guerras, misiones, interfaz visual ni integración con economía.
+
+
+## Anuncios oficiales (v1.4.0)
+
+Los anuncios se guardan en `plugins/AETHERIUM-RANGOS-Y-TITULOS/announcements.yml`. El administrador puede publicar cualquiera de los mensajes guardados, crear un anuncio rápido de una línea o editar el archivo para añadir mensajes propios.
+
+Mensajes incluidos:
+- `decreto_nobleza`: decreto oficial de fundación del Sistema de Nobleza.
+- `noble_obtenido`: reconocimiento público al jugador que recibe un título nobiliario.
+
+Variables disponibles: `%player%` y `%rank%`.
+
+Comandos (OP o permiso `aetherium.announcements.admin`):
+- `/anuncios lista` — muestra los identificadores disponibles.
+- `/anuncios enviar <id> [jugador] [rango]` — publica un mensaje guardado y sustituye las variables.
+- `/anuncios texto <mensaje>` — publica un mensaje personalizado de una línea.
+- `/anuncios recargar` — vuelve a cargar `announcements.yml` sin reiniciar el servidor.
+
+Ejemplos:
+- `/anuncios enviar decreto_nobleza`
+- `/anuncios enviar noble_obtenido Aevian Barón`
+- `/anuncios enviar noble_obtenido Aevian Gran Marqués`
+
+Para crear más anuncios, copia la estructura de un mensaje en `announcements.yml`, asigna un identificador nuevo y añade sus líneas bajo `lines`. Luego ejecuta `/anuncios recargar`.
+
+El anuncio de obtención es una plantilla manual: se publica cuando el administrador lo solicita. La asignación automática de títulos nobiliarios se implementará junto con el futuro sistema de nobleza.
