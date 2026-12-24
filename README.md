@@ -205,7 +205,8 @@ Los anuncios se guardan en `plugins/AETHERIUM-RANGOS-Y-TITULOS/announcements.yml
 
 Mensajes incluidos:
 - `decreto_nobleza`: decreto oficial de fundación del Sistema de Nobleza.
-- `noble_obtenido`: reconocimiento público al jugador que recibe un título nobiliario.\n- `comerciante_novato`: bienvenida pública al jugador que obtiene el rango inicial Comerciante.
+- `noble_obtenido`: reconocimiento público al jugador que recibe un título nobiliario. `comerciante_novato`: bienvenida pública al jugador que obtiene el rango inicial Comerciante.
+- `explorador_reconocido`: reconocimiento público al jugador que obtiene un rango de explorador.
 
 Variables disponibles: `%player%` y `%rank%`.
 
@@ -222,4 +223,4 @@ Ejemplos:
 
 Para crear más anuncios, copia la estructura de un mensaje en `announcements.yml`, asigna un identificador nuevo y añade sus líneas bajo `lines`. Luego ejecuta `/anuncios recargar`.
 
-Los anuncios de esta versión son plantillas publicables por administración. `comerciante_novato` queda preparado para usarse cuando se implemente la asignación de rangos comerciales; todavía no existe una asignación automática comercial en este plugin. La asignación automática de títulos nobiliarios se integrará junto con el futuro sistema de nobleza.
+Los anuncios de esta versión son plantillas publicables por administración. `comerciante_novato` y `explorador_reconocido` son plantillas publicables por administración. Quedan preparados para conectarse a los futuros sistemas de rangos comerciales y de exploración; todavía no existe asignación automática para esos rangos en este plugin. La asignación automática de títulos nobiliarios se integrará junto con el futuro sistema de nobleza.
