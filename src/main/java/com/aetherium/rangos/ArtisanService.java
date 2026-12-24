@@ -16,7 +16,7 @@ public final class ArtisanService {
     private final Map<String, List<ArtisanRank>> professions = new LinkedHashMap<>();
     private final Map<UUID, Map<String, Integer>> experience = new HashMap<>();
     private final Map<UUID, Map<String, Integer>> dailyExperience = new HashMap<>();
-    private final String today = LocalDate.now().toString();
+    private String currentDay = LocalDate.now().toString();
 
     public ArtisanService(AetheriumRanksPlugin plugin) {
         this.plugin = plugin;
@@ -138,6 +138,7 @@ public final class ArtisanService {
     public void load() {
         experience.clear();
         dailyExperience.clear();
+        currentDay = LocalDate.now().toString();
         if (!dataFile.exists()) return;
         YamlConfiguration data = YamlConfiguration.loadConfiguration(dataFile);
         ConfigurationSection players = data.getConfigurationSection("players");
@@ -158,7 +159,7 @@ public final class ArtisanService {
                 }
             }
         }
-        ConfigurationSection daily = data.getConfigurationSection("daily." + today);
+        ConfigurationSection daily = data.getConfigurationSection("daily." + currentDay);
         if (daily != null) {
             for (String uuidText : daily.getKeys(false)) {
                 try {
@@ -187,7 +188,7 @@ public final class ArtisanService {
         }
         for (Map.Entry<UUID, Map<String, Integer>> entry : dailyExperience.entrySet()) {
             for (Map.Entry<String, Integer> xp : entry.getValue().entrySet()) {
-                data.set("daily." + today + "." + entry.getKey() + "." + xp.getKey(), xp.getValue());
+                data.set("daily." + currentDay + "." + entry.getKey() + "." + xp.getKey(), xp.getValue());
             }
         }
         try {
@@ -230,6 +231,7 @@ public final class ArtisanService {
     public void addExperience(Player player, String profession, int amount) {
         if (player == null || amount <= 0 || !professions.containsKey(normalize(profession))) return;
         if (player.getGameMode().name().equals("CREATIVE") || player.getGameMode().name().equals("SPECTATOR")) return;
+        rolloverDay();
         String id = normalize(profession);
         UUID uuid = player.getUniqueId();
         int cap = Math.max(1, plugin.getConfig().getInt("artisans.daily-xp-cap", 200));
@@ -263,6 +265,14 @@ public final class ArtisanService {
         int level = getLevel(uuid, profession);
         List<Integer> values = thresholds();
         return level >= 8 ? values.get(7) : values.get(level);
+    }
+
+    private void rolloverDay() {
+        String now = LocalDate.now().toString();
+        if (!now.equals(currentDay)) {
+            currentDay = now;
+            dailyExperience.clear();
+        }
     }
 
     private List<Integer> thresholds() {
