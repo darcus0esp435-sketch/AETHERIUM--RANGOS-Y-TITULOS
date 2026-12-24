@@ -120,3 +120,63 @@ announcements:
       - "&d༺ El mundo decidirá qué hacer contigo. ༻"
       - "&6Aevian &7— &fEl Arquitecto de AETHERIUM"
       - "&8&m---------------------------------------------"
+
+  herrero_novato:
+    description: "Reconocimiento al jugador que inicia su especialización como Herrero."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL FUEGO DE LA FORJA DESPIERTA ༻"
+      - ""
+      - "&d%player% &fha comenzado su camino como &6Herrero&f."
+      - "&7Que sus manos dominen el metal, que sus herramientas resistan las eras y que sus creaciones perduren incluso después de las grandes guerras."
+      - ""
+      - "&e¡Que ardan las forjas de AETHERIUM!"
+      - "&8&m---------------------------------------------"
+
+  alquimista_novato:
+    description: "Reconocimiento al jugador que inicia su especialización como Alquimista."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&5&l༺ LOS SECRETOS DE LA ALQUIMIA ༻"
+      - ""
+      - "&d%player% &fha iniciado su camino como &5Alquimista&f."
+      - "&7Que su conocimiento descubra los secretos de la transformación y revele aquello que permanece oculto a los ojos de los mortales."
+      - ""
+      - "&e¡Que comience la búsqueda del conocimiento!"
+      - "&8&m---------------------------------------------"
+
+  constructor_novato:
+    description: "Reconocimiento al jugador que inicia su especialización como Constructor."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ NACEN NUEVAS OBRAS ༻"
+      - ""
+      - "&d%player% &fha comenzado su camino como &6Constructor&f."
+      - "&7Que sus creaciones desafíen el paso del tiempo y que cada estructura se convierta en parte de la historia de AETHERIUM."
+      - ""
+      - "&e¡Que se alcen nuevas maravillas!"
+      - "&8&m---------------------------------------------"
+
+  cocinero_novato:
+    description: "Reconocimiento al jugador que inicia su especialización como Cocinero."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL ARTE DE LOS SABORES ༻"
+      - ""
+      - "&d%player% &fha comenzado su camino como &6Cocinero&f."
+      - "&7Que sus recetas alimenten a viajeros, aventureros y reinos enteros, y que nunca falte un buen plato al final de una larga travesía."
+      - ""
+      - "&e¡Que comiencen los grandes banquetes!"
+      - "&8&m---------------------------------------------"
+
+  joyero_novato:
+    description: "Reconocimiento al jugador que inicia su especialización como Joyero."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&b&l༺ EL BRILLO DE LAS GEMAS ༻"
+      - ""
+      - "&d%player% &fha comenzado su camino como &bJoyero&f."
+      - "&7Que de sus manos nazcan obras dignas de reyes y tesoros dignos de leyendas, transformando piedras preciosas en piezas extraordinarias."
+      - ""
+      - "&e¡Que las gemas revelen su verdadero valor!"
+      - "&8&m---------------------------------------------"
