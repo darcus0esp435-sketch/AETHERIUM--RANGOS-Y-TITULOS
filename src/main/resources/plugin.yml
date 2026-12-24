@@ -20,15 +20,15 @@ commands:
     permission: aetherium.orden.admin
   coliseo:
     description: Consulta rangos PvP, clasificacion y tributos del Coliseo.
-    usage: /coliseo [perfil|top|tributo|cobrar|ayuda]
+    usage: /pvp [perfil|top|tributo|cobrar|ayuda|pos1|pos2|cyl|activar|desactivar]
     aliases: [pvp, arena]
   coliseoadmin:
     description: Configura la zona oficial rectangular o circular del Coliseo.
-    usage: /coliseoadmin <pos1|pos2|cyl|activar|desactivar>
+    usage: /coliseoadmin <pos1|pos2|cyl|activar|desactivar> (compatibilidad)
     permission: aetherium.coliseum.admin
   cyl:
     description: Define una zona PvP circular/cilíndrica centrada en tu posición.
-    usage: /cyl <radio> <alto> [arriba|abajo|centrado]
+    usage: /cyl <radio> <altura> [arriba|abajo|centrado] (compatibilidad)
     permission: aetherium.coliseum.admin
 permissions:
   aetherium.rangos.admin:
