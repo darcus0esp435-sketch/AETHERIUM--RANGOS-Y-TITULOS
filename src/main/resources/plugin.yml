@@ -40,6 +40,13 @@ commands:
   artesano:
     description: Consulta el progreso de tus especializaciones artesanales.
     usage: /artesano [perfil [jugador]|oficios]
+  militar:
+    description: Consulta las ramas y rangos militares.
+    usage: /militar [perfil|lista]
+  militaradmin:
+    description: Administra las ramas y rangos militares.
+    usage: /militaradmin <asignar|quitar|lista> ...
+    permission: aetherium.military.admin
 permissions:
   aetherium.rangos.admin:
     description: Administra los rangos honorificos y titulos sociales.
@@ -56,3 +63,10 @@ permissions:
   aetherium.announcements.admin:
     description: Publica y administra anuncios oficiales de AETHERIUM.
     default: op
+
+  aetherium.military.admin:
+    description: Administra las asignaciones de las ramas militares.
+    default: op
+  aetherium.military.view:
+    description: Consulta las jerarquías militares.
+    default: true
