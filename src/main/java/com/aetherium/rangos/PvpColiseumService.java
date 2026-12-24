@@ -104,10 +104,11 @@ public final class PvpColiseumService {
 
     public boolean isInside(Player player) {
         if (player == null || !plugin.getConfig().getBoolean("coliseum.region.enabled", false)) return false;
-        String worldName = plugin.getConfig().getString("coliseum.region.world", "");
-        if (worldName == null || !player.getWorld().getName().equals(worldName)) return false;
         ConfigurationSection region = plugin.getConfig().getConfigurationSection("coliseum.region");
         if (region == null || !region.contains("pos1.x") || !region.contains("pos2.x")) return false;
+        String worldOne = region.getString("pos1.world", region.getString("world", ""));
+        String worldTwo = region.getString("pos2.world", region.getString("world", ""));
+        if (!Objects.equals(worldOne, worldTwo) || !player.getWorld().getName().equals(worldOne)) return false;
         int minX = Math.min(region.getInt("pos1.x"), region.getInt("pos2.x"));
         int maxX = Math.max(region.getInt("pos1.x"), region.getInt("pos2.x"));
         int minY = Math.min(region.getInt("pos1.y"), region.getInt("pos2.y"));
@@ -124,6 +125,10 @@ public final class PvpColiseumService {
         if (killer == null || victim == null || killer.equals(victim)) return "invalid";
         if (!isInside(killer) || !isInside(victim)) return "outside";
         long now = System.currentTimeMillis();
+        pairKills.entrySet().removeIf(entry -> {
+            entry.getValue().removeIf(time -> now - time >= HOUR || time > now);
+            return entry.getValue().isEmpty();
+        });
         String key = killer.getUniqueId() + "_" + victim.getUniqueId();
         List<Long> recent = pairKills.computeIfAbsent(key, ignored -> new ArrayList<>());
         recent.removeIf(time -> now - time >= HOUR || time > now);
@@ -196,11 +201,15 @@ public final class PvpColiseumService {
 
     public void settleExpiredSeason() {
         if (System.currentTimeMillis() < seasonStarted + DAY) return;
-        if (!seasonScores.isEmpty() && (!tributeItems.isEmpty() || tributeMoney > 0)) distributePrize();
+        if (!seasonScores.isEmpty() && (!tributeItems.isEmpty() || tributeMoney > 0)) {
+            distributePrize();
+            tributeItems.clear();
+            if (tributeMoney == 0 || canUseMoneyTribute()) tributeMoney = 0;
+        }
+        // Si nadie obtuvo puntos, el premio permanece en custodia y pasa a la siguiente jornada.
+        // Si Vault no está disponible al cierre, el dinero también permanece protegido.
         seasonScores.clear();
         tributedPlayers.clear();
-        tributeItems.clear();
-        tributeMoney = 0;
         seasonStarted = System.currentTimeMillis();
         save();
         Bukkit.broadcastMessage(AetheriumRanksPlugin.color("&8[&6COLISEO&8] &eUna nueva competición de tributos de 24 horas ha comenzado."));
@@ -228,6 +237,7 @@ public final class PvpColiseumService {
                 OfflinePlayer offline = Bukkit.getOfflinePlayer(winner);
                 economy.depositPlayer(offline, share);
             }
+            tributeMoney = 0;
         }
         String names = String.join(", ", winners.stream().map(id -> {
             OfflinePlayer p = Bukkit.getOfflinePlayer(id);
@@ -273,6 +283,7 @@ public final class PvpColiseumService {
     public boolean setRegionCorner(String corner, Location location) {
         if (!corner.equalsIgnoreCase("pos1") && !corner.equalsIgnoreCase("pos2")) return false;
         String path = "coliseum.region." + corner;
+        plugin.getConfig().set(path + ".world", location.getWorld().getName());
         plugin.getConfig().set("coliseum.region.world", location.getWorld().getName());
         plugin.getConfig().set(path + ".x", location.getBlockX());
         plugin.getConfig().set(path + ".y", location.getBlockY());
@@ -285,7 +296,7 @@ public final class PvpColiseumService {
     public boolean enableRegion() {
         ConfigurationSection region = plugin.getConfig().getConfigurationSection("coliseum.region");
         if (region == null || !region.contains("pos1.x") || !region.contains("pos2.x")
-                || !Objects.equals(region.getString("world"), plugin.getConfig().getString("coliseum.region.world"))) return false;
+                || !Objects.equals(region.getString("pos1.world"), region.getString("pos2.world"))) return false;
         plugin.getConfig().set("coliseum.region.enabled", true);
         plugin.saveConfig();
         return true;
