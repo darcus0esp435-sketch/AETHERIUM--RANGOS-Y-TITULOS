@@ -199,7 +199,7 @@ El fundador comienza como Maestro de Gremio. Quien acepta una invitación ingres
 Esta versión implementa gestión básica de gremios y rangos internos. No incluye todavía territorios, bancos, cofres compartidos, guerras, misiones, interfaz visual ni integración con economía.
 
 
-## Anuncios oficiales (v1.4.4)
+## Anuncios oficiales (v1.4.5)
 
 Los anuncios se guardan en `plugins/AETHERIUM-RANGOS-Y-TITULOS/announcements.yml`. El administrador puede publicar cualquiera de los mensajes guardados, crear un anuncio rápido de una línea o editar el archivo para añadir mensajes propios.
 
@@ -214,6 +214,11 @@ Mensajes incluidos:
 - `constructor_novato`: reconocimiento al iniciar la especialización de Constructor.
 - `cocinero_novato`: reconocimiento al iniciar la especialización de Cocinero.
 - `joyero_novato`: reconocimiento al iniciar la especialización de Joyero.
+- `sastre_novato`: reconocimiento al iniciar la especialización de Sastre.
+- `curtidor_novato`: reconocimiento al iniciar la especialización de Curtidor.
+- `agricultor_novato`: reconocimiento al iniciar la especialización de Agricultor.
+- `encantador_novato`: reconocimiento al iniciar la especialización de Encantador.
+- `ingeniero_novato`: reconocimiento al iniciar la especialización de Ingeniero.
 
 Variables disponibles: `%player%` y `%rank%`.
 
@@ -230,4 +235,71 @@ Ejemplos:
 
 Para crear más anuncios, copia la estructura de un mensaje en `announcements.yml`, asigna un identificador nuevo y añade sus líneas bajo `lines`. Luego ejecuta `/anuncios recargar`.
 
-Los anuncios de esta versión son plantillas publicables por administración. `comerciante_novato`, `explorador_reconocido`, `cazador_reconocido` y los cinco anuncios de especialización artesanal son plantillas publicables por administración. Quedan preparados para conectarse a los futuros sistemas de rangos comerciales, de exploración y de cacería; todavía no existe asignación automática para esos rangos en este plugin. La asignación automática de títulos nobiliarios se integrará junto con el futuro sistema de nobleza.
+Los anuncios de esta versión son plantillas publicables por administración. `comerciante_novato`, `explorador_reconocido`, `cazador_reconocido` y los diez anuncios de especialización artesanal son plantillas publicables por administración. Quedan preparados para conectarse a los futuros sistemas de rangos comerciales, de exploración y de cacería; todavía no existe asignación automática para esos rangos en este plugin. La asignación automática de títulos nobiliarios se integrará junto con el futuro sistema de nobleza.
+
+
+## Especializaciones artesanales propuestas
+
+Cada oficio tiene una progresión independiente de ocho niveles. El progreso de una especialización no aumenta los rangos de las demás. Esta sección documenta los rangos diseñados; no significa que el seguimiento automático de fabricación o profesión ya esté implementado.
+
+### Sastre
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aprendiz de Sastre | El Aprendiz de los Tejidos |
+| 2 | Sastre | El Tejedor de Vestimentas |
+| 3 | Sastre Experimentado | El Creador de Finas Prendas |
+| 4 | Sastre Veterano | El Maestro de las Costuras |
+| 5 | Especialista Textil | El Diseñador de Obras Únicas |
+| 6 | Gran Sastre | El Artífice de Vestiduras Nobles |
+| 7 | Maestro Sastre | El Señor de los Tejidos |
+| 8 | Sastre Legendario | Aquel que Viste a las Leyendas |
+
+### Curtidor
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aprendiz de Curtidor | El Aprendiz de las Pieles |
+| 2 | Curtidor | El Trabajador del Cuero |
+| 3 | Curtidor Experimentado | El Preparador de Materiales |
+| 4 | Curtidor Veterano | El Maestro del Curtido |
+| 5 | Especialista en Pieles | El Artesano de Materiales Nobles |
+| 6 | Gran Curtidor | El Forjador del Cuero |
+| 7 | Maestro Curtidor | El Señor de las Pieles |
+| 8 | Curtidor Legendario | Aquel que Domina la Piel de las Bestias |
+
+### Agricultor
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aprendiz de Agricultor | El Sembrador de Esperanzas |
+| 2 | Agricultor | El Cultivador de la Tierra |
+| 3 | Agricultor Experimentado | El Guardián de las Cosechas |
+| 4 | Agricultor Veterano | El Maestro de los Cultivos |
+| 5 | Especialista Agrícola | El Protector de los Campos |
+| 6 | Gran Agricultor | El Señor de las Grandes Cosechas |
+| 7 | Maestro Agricultor | El Sustento de los Reinos |
+| 8 | Agricultor Legendario | Aquel que Hace Florecer la Tierra |
+
+### Encantador
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aprendiz de Encantador | El Buscador de Runas |
+| 2 | Encantador | El Lector de los Misterios |
+| 3 | Encantador Experimentado | El Intérprete de Runas |
+| 4 | Encantador Veterano | El Maestro de los Encantamientos |
+| 5 | Especialista Arcano | El Tejedor de Poderes |
+| 6 | Gran Encantador | El Artífice de Reliquias |
+| 7 | Maestro Encantador | El Señor de las Runas |
+| 8 | Encantador Legendario | Aquel que Desafía los Límites de la Magia |
+
+### Ingeniero
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aprendiz de Ingeniero | El Explorador de Mecanismos |
+| 2 | Ingeniero | El Creador de Dispositivos |
+| 3 | Ingeniero Experimentado | El Diseñador de Sistemas |
+| 4 | Ingeniero Veterano | El Maestro de los Mecanismos |
+| 5 | Especialista Mecánico | El Arquitecto de Máquinas |
+| 6 | Gran Ingeniero | El Forjador de Grandes Ingenios |
+| 7 | Maestro Ingeniero | El Señor de la Ingeniería |
+| 8 | Ingeniero Legendario | Aquel que Transforma lo Imposible |
+
+Los anuncios iniciales de estas especializaciones son plantillas administrativas: `/anuncios enviar sastre_novato`, `/anuncios enviar curtidor_novato`, `/anuncios enviar agricultor_novato`, `/anuncios enviar encantador_novato` y `/anuncios enviar ingeniero_novato`. La progresión automática y sus criterios de experiencia deberán implementarse en una etapa posterior.
