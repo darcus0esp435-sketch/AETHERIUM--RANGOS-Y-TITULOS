@@ -363,3 +363,198 @@ announcements:
       - ""
       - "&eQue su estrategia preserve AETHERIUM y que su liderazgo esté a la altura de su juramento."
       - "&8&m---------------------------------------------"
+
+  # Guardia Real
+  aspirante_guardia_real_reconocido:
+    description: "Reconocimiento al rango Aspirante de la Guardia Real."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL JURAMENTO ANTE LA CORONA ༻"
+      - ""
+      - "&d%player% &fha sido aceptado como Aspirante de la Guardia Real. Comienza su formación al servicio directo de la Corona."
+      - ""
+      - "&7La Guardia Real sirve a la Corona y responde ante la autoridad legítima del reino."
+      - "&e¡Que su juramento permanezca firme!"
+      - "&8&m---------------------------------------------"
+
+  guardia_real_reconocido:
+    description: "Reconocimiento al rango Guardia Real."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL ESCUDO DE LA CORONA ༻"
+      - ""
+      - "&d%player% &fha sido reconocido como Guardia Real. Desde hoy asume el deber de proteger a la familia real, el palacio y la capital."
+      - ""
+      - "&7La Guardia Real sirve a la Corona y responde ante la autoridad legítima del reino."
+      - "&e¡Que su juramento permanezca firme!"
+      - "&8&m---------------------------------------------"
+
+  guardia_real_veterano_reconocido:
+    description: "Reconocimiento al rango Guardia Real Veterano."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL GUARDIÁN EXPERIMENTADO ༻"
+      - ""
+      - "&d%player% &fha ascendido a Guardia Real Veterano. Su experiencia y lealtad lo convierten en ejemplo para quienes sirven bajo la Corona."
+      - ""
+      - "&7La Guardia Real sirve a la Corona y responde ante la autoridad legítima del reino."
+      - "&e¡Que su juramento permanezca firme!"
+      - "&8&m---------------------------------------------"
+
+  sargento_guardia_real_reconocido:
+    description: "Reconocimiento al rango Sargento de la Guardia Real."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ LA DISCIPLINA DEL PALACIO ༻"
+      - ""
+      - "&d%player% &fha alcanzado el rango de Sargento de la Guardia Real. Tendrá a su cargo la disciplina y preparación de los guardias."
+      - ""
+      - "&7La Guardia Real sirve a la Corona y responde ante la autoridad legítima del reino."
+      - "&e¡Que su juramento permanezca firme!"
+      - "&8&m---------------------------------------------"
+
+  teniente_guardia_real_reconocido:
+    description: "Reconocimiento al rango Teniente de la Guardia Real."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ LA DEFENSA DE LA CORONA ༻"
+      - ""
+      - "&d%player% &fha sido ascendido a Teniente de la Guardia Real. Se le confía la coordinación de unidades y la seguridad de las misiones reales."
+      - ""
+      - "&7La Guardia Real sirve a la Corona y responde ante la autoridad legítima del reino."
+      - "&e¡Que su juramento permanezca firme!"
+      - "&8&m---------------------------------------------"
+
+  capitan_guardia_real_reconocido:
+    description: "Reconocimiento al rango Capitán de la Guardia Real."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL MANDO DE LA GUARDIA ༻"
+      - ""
+      - "&d%player% &fha sido reconocido como Capitán de la Guardia Real. Dirigirá compañías y responderá por la protección de los lugares reales."
+      - ""
+      - "&7La Guardia Real sirve a la Corona y responde ante la autoridad legítima del reino."
+      - "&e¡Que su juramento permanezca firme!"
+      - "&8&m---------------------------------------------"
+
+  comandante_guardia_real_reconocido:
+    description: "Reconocimiento al rango Comandante de la Guardia Real."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL PROTECTOR DEL REINO ༻"
+      - ""
+      - "&d%player% &fha ascendido a Comandante de la Guardia Real. Coordinará las fuerzas de protección de la Corona y responderá ante el mando real."
+      - ""
+      - "&7La Guardia Real sirve a la Corona y responde ante la autoridad legítima del reino."
+      - "&e¡Que su juramento permanezca firme!"
+      - "&8&m---------------------------------------------"
+
+  lord_comandante_guardia_real_reconocido:
+    description: "Reconocimiento al rango Lord Comandante de la Guardia Real."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ LA ESPADA DE LA CORONA ༻"
+      - ""
+      - "&d%player% &fha sido investido Lord Comandante de la Guardia Real, máxima autoridad de esta institución. Su deber será proteger la Corona sin aspirar a reemplazarla."
+      - ""
+      - "&7La Guardia Real sirve a la Corona y responde ante la autoridad legítima del reino."
+      - "&e¡Que su juramento permanezca firme!"
+      - "&8&m---------------------------------------------"
+
+  # Fuerzas Imperiales
+  legionario_imperial_reconocido:
+    description: "Reconocimiento al rango Legionario Imperial."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL PRIMER PASO DEL IMPERIO ༻"
+      - ""
+      - "&d%player% &fha ingresado en las Fuerzas Imperiales como Legionario Imperial. Su servicio comienza con disciplina, entrenamiento y lealtad al Imperio."
+      - ""
+      - "&7Las Fuerzas Imperiales sirven al Emperador y protegen la integridad del Imperio."
+      - "&e¡Que su disciplina sostenga al Imperio!"
+      - "&8&m---------------------------------------------"
+
+  soldado_imperial_reconocido:
+    description: "Reconocimiento al rango Soldado Imperial."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ LA FUERZA DE LAS LEGIONES ༻"
+      - ""
+      - "&d%player% &fha ascendido a Soldado Imperial. Su preparación le permite servir en las formaciones y operaciones de las legiones."
+      - ""
+      - "&7Las Fuerzas Imperiales sirven al Emperador y protegen la integridad del Imperio."
+      - "&e¡Que su disciplina sostenga al Imperio!"
+      - "&8&m---------------------------------------------"
+
+  centurion_imperial_reconocido:
+    description: "Reconocimiento al rango Centurión Imperial."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL MANDO DE UNA CENTURIA ༻"
+      - ""
+      - "&d%player% &fha sido reconocido como Centurión Imperial. Tendrá la responsabilidad de dirigir una unidad y mantener su cohesión."
+      - ""
+      - "&7Las Fuerzas Imperiales sirven al Emperador y protegen la integridad del Imperio."
+      - "&e¡Que su disciplina sostenga al Imperio!"
+      - "&8&m---------------------------------------------"
+
+  tribuno_imperial_reconocido:
+    description: "Reconocimiento al rango Tribuno Imperial."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ LA VOZ DE LAS LEGIONES ༻"
+      - ""
+      - "&d%player% &fha alcanzado el rango de Tribuno Imperial. Su deber será coordinar unidades, transmitir órdenes y supervisar operaciones."
+      - ""
+      - "&7Las Fuerzas Imperiales sirven al Emperador y protegen la integridad del Imperio."
+      - "&e¡Que su disciplina sostenga al Imperio!"
+      - "&8&m---------------------------------------------"
+
+  prefecto_imperial_reconocido:
+    description: "Reconocimiento al rango Prefecto Imperial."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL GUARDIÁN DE LAS PROVINCIAS ༻"
+      - ""
+      - "&d%player% &fha sido ascendido a Prefecto Imperial. Se le confía la organización de fuerzas y la seguridad de territorios imperiales."
+      - ""
+      - "&7Las Fuerzas Imperiales sirven al Emperador y protegen la integridad del Imperio."
+      - "&e¡Que su disciplina sostenga al Imperio!"
+      - "&8&m---------------------------------------------"
+
+  legado_imperial_reconocido:
+    description: "Reconocimiento al rango Legado Imperial."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL BRAZO DEL EMPERADOR ༻"
+      - ""
+      - "&d%player% &fha sido reconocido como Legado Imperial. Podrá dirigir grandes contingentes y representar el mando militar imperial en campañas."
+      - ""
+      - "&7Las Fuerzas Imperiales sirven al Emperador y protegen la integridad del Imperio."
+      - "&e¡Que su disciplina sostenga al Imperio!"
+      - "&8&m---------------------------------------------"
+
+  mariscal_imperial_reconocido:
+    description: "Reconocimiento al rango Mariscal Imperial."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL ESTRATEGA DEL IMPERIO ༻"
+      - ""
+      - "&d%player% &fha ascendido a Mariscal Imperial. Su experiencia lo habilita para coordinar ejércitos y planificar la defensa de extensos territorios."
+      - ""
+      - "&7Las Fuerzas Imperiales sirven al Emperador y protegen la integridad del Imperio."
+      - "&e¡Que su disciplina sostenga al Imperio!"
+      - "&8&m---------------------------------------------"
+
+  alto_mariscal_imperial_reconocido:
+    description: "Reconocimiento al rango Alto Mariscal Imperial."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ LA MÁXIMA AUTORIDAD MILITAR ༻"
+      - ""
+      - "&d%player% &fha sido investido Alto Mariscal Imperial, máxima autoridad de las Fuerzas Imperiales. Su mando militar estará al servicio del Emperador y no le concederá autoridad sobre la nobleza."
+      - ""
+      - "&7Las Fuerzas Imperiales sirven al Emperador y protegen la integridad del Imperio."
+      - "&e¡Que su disciplina sostenga al Imperio!"
+      - "&8&m---------------------------------------------"
+
