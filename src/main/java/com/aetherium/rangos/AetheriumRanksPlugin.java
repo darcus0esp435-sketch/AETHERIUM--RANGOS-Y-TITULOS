@@ -10,6 +10,7 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
     private GuildService guildService;
     private AnnouncementService announcementService;
     private ArtisanService artisanService;
+    private MilitaryService militaryService;
 
     @Override
     public void onEnable() {
@@ -34,6 +35,8 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
         this.announcementService.load();
         this.artisanService = new ArtisanService(this);
         this.artisanService.load();
+        this.militaryService = new MilitaryService(this);
+        this.militaryService.load();
 
         RankCommands commands = new RankCommands(this, rankService);
         registerCommand("rangos", commands);
@@ -46,6 +49,9 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
         registerCommand("gremio", new GuildCommand(this, guildService));
         registerCommand("anuncios", new AnnouncementCommand(announcementService));
         registerCommand("artesano", new ArtisanCommand(artisanService));
+        MilitaryCommand militaryCommand = new MilitaryCommand(militaryService);
+        registerCommand("militar", militaryCommand);
+        registerCommand("militaradmin", militaryCommand);
 
         getServer().getPluginManager().registerEvents(new RankListener(this, rankService), this);
         getServer().getPluginManager().registerEvents(new ColiseumListener(pvpColiseumService), this);
@@ -73,6 +79,7 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
         if (pvpColiseumService != null) pvpColiseumService.save();
         if (guildService != null) guildService.save();
         if (artisanService != null) artisanService.save();
+        if (militaryService != null) militaryService.save();
     }
 
     public RankService getRankService() { return rankService; }
@@ -81,6 +88,7 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
     public GuildService getGuildService() { return guildService; }
     public AnnouncementService getAnnouncementService() { return announcementService; }
     public ArtisanService getArtisanService() { return artisanService; }
+    public MilitaryService getMilitaryService() { return militaryService; }
 
     public static String color(String text) {
         return org.bukkit.ChatColor.translateAlternateColorCodes('&', text == null ? "" : text);
