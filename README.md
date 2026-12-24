@@ -2,19 +2,19 @@
 
 Plugin Paper para Minecraft 1.21.4 / Java 21.
 
-## Dos sistemas independientes
+El plugin mantiene separados tres sistemas: Heraldos, jerarquía del equipo y rangos PvP del Coliseo. Los rangos PvP no reemplazan rangos de aventurero, clases, facciones ni rangos de staff.
 
-### Heraldos (reconocimiento social)
+## Heraldos (reconocimiento social)
 - Heraldo — El Portador de Historias.
 - Heraldo Real — El Mensajero de los Reinos.
 - Heraldo Celestial — El Testigo de las Eras.
 
-Los Heraldos reconocen la colaboracion y difusion de AETHERIUM. No son staff y no reciben autoridad administrativa.
+Los Heraldos reconocen la colaboración y difusión de AETHERIUM. No son staff y no reciben autoridad administrativa.
 
-### Jerarquia del equipo
+## Jerarquía del equipo
 Los rangos del equipo son independientes de los Heraldos y de los rangos de aventurero:
 
-| Nivel | ID | Titulo | Epíteto |
+| Nivel | ID | Título | Epíteto |
 |---:|---|---|---|
 | 1 | `auralis` | Auralis | El Despertado |
 | 2 | `vaelion` | Vaelion | El Elevado |
@@ -25,33 +25,104 @@ Los rangos del equipo son independientes de los Heraldos y de los rangos de aven
 
 Aevian, El Arquitecto, permanece fuera y por encima de esta jerarquía.
 
-## Comandos de Heraldos
-- `/rangos` — muestra tu titulo.
-- `/rangos lista` — lista los titulos.
-- `/rangoadmin dar <jugador> <id-rango>` — concede un titulo.
-- `/rangoadmin quitar <jugador>` — retira un titulo.
-- `/rangoadmin ver <jugador>` — consulta el titulo.
-- `/rangoadmin lista` — lista los titulos.
+## Rangos PvP del Coliseo
 
-## Comandos de la jerarquia del equipo
+Los rangos se desbloquean automáticamente por eliminaciones válidas acumuladas de forma permanente:
+
+| Rango | Eliminaciones válidas |
+|---|---:|
+| I. Aspirante | 0 |
+| II. Duelista | 10 |
+| III. Gladiador | 30 |
+| IV. Campeón | 75 |
+| V. Señor de Guerra | 150 |
+| VI. Soberano de Guerra | 300 |
+
+Al alcanzar el umbral, el plugin asigna el nuevo rango automáticamente y anuncia el ascenso. Las eliminaciones no se reinician al subir de rango.
+
+### Qué eliminaciones cuentan
+- El atacante y la víctima deben ser jugadores y estar dentro de la región cúbica oficial del Coliseo al producirse la muerte.
+- La región debe estar activada y ambos jugadores deben estar en el mismo mundo configurado.
+- No cuentan muertes en Survival, otros mundos, fuera de la región, por suicidio ni por criaturas/daño ambiental.
+- El contador permanente de rangos y la puntuación de la competición diaria aumentan con la misma eliminación válida.
+
+### Protección contra farmeo
+- Cada dirección de una pareja de jugadores tiene su propio límite.
+- Un jugador puede obtener como máximo 3 eliminaciones válidas contra el mismo rival durante una ventana móvil de 1 hora real.
+- La cuarta y siguientes eliminaciones contra ese rival no dan rango ni puntos diarios hasta que caduquen las eliminaciones anteriores.
+- Si B derrota a A, ese contador es independiente del de A contra B.
+- Los registros se guardan en disco y sobreviven reinicios del servidor.
+
+### Competición de tributos de 24 horas
+- Cada jornada dura 24 horas reales y tiene su propia clasificación.
+- Cada jugador puede entregar un solo tributo por jornada, aunque salga y vuelva a entrar.
+- El tributo puede ser el stack que tenga en la mano (`/coliseo tributo objeto`) o dinero (`/coliseo tributo dinero <cantidad>`).
+- El tributo se guarda en la bóveda de datos del plugin y no se pierde al reiniciar.
+- Gana quien tenga más eliminaciones válidas en esa jornada.
+- Si hay empate en el primer puesto, los objetos se reparten por turnos entre los empatados y el dinero se divide en partes iguales.
+- Si nadie consigue puntos, el premio queda custodiado y pasa a la siguiente jornada.
+- Si Vault no está disponible al cierre, el dinero queda guardado hasta que la economía vuelva a estar disponible.
+- Los premios de objetos de ganadores desconectados quedan pendientes hasta su próximo ingreso o hasta usar `/coliseo cobrar`.
+
+Para tributos monetarios se necesita Vault y un plugin de economía compatible. Sin Vault siguen funcionando los tributos de objetos y los rangos PvP.
+
+### Configurar la región oficial
+Con permiso OP o `aetherium.coliseum.admin`, un administrador debe situarse en las dos esquinas opuestas del área que contará como Coliseo:
+
+1. `/coliseoadmin pos1`
+2. Ir a la esquina opuesta, en el mismo mundo.
+3. `/coliseoadmin pos2`
+4. `/coliseoadmin activar`
+
+Para apagar el registro temporalmente: `/coliseoadmin desactivar`.
+
+Hasta activar una región válida, ninguna eliminación suma progreso. La región se guarda en `plugins/AETHERIUM-RANGOS-Y-TITULOS/config.yml`.
+
+### Comandos de jugadores
+- `/coliseo perfil` — rango permanente, eliminaciones y progreso.
+- `/coliseo top` — clasificación de la jornada, tiempo restante y tributos.
+- `/coliseo tributo objeto` — entrega todo el stack que tengas en la mano.
+- `/coliseo tributo dinero <cantidad>` — entrega dinero mediante Vault.
+- `/coliseo cobrar` — reclama objetos de premios pendientes.
+- Alias: `/pvp`, `/arena`.
+
+### Comandos administrativos
+Todos requieren `aetherium.coliseum.admin` (OP por defecto):
+- `/coliseoadmin pos1`
+- `/coliseoadmin pos2`
+- `/coliseoadmin activar`
+- `/coliseoadmin desactivar`
+
+## Comandos de Heraldos
+- `/rangos` — muestra tu título.
+- `/rangos lista` — lista los títulos.
+- `/rangoadmin dar <jugador> <id-rango>` — concede un título.
+- `/rangoadmin quitar <jugador>` — retira un título.
+- `/rangoadmin ver <jugador>` — consulta el título.
+- `/rangoadmin lista` — lista los títulos.
+
+## Comandos de la jerarquía del equipo
 Todos requieren `aetherium.orden.admin` (OP por defecto).
-- `/ordenadmin ascender <jugador> <rango>` — asciende y anuncia la elevacion.
+- `/ordenadmin ascender <jugador> <rango>` — asciende y anuncia la elevación.
 - `/ordenadmin degradar <jugador> <rango-inferior> <motivo>` — degrada y anuncia el cambio.
 - `/ordenadmin advertir <jugador> <motivo>` — registra una advertencia privada.
-- `/ordenadmin suspender <jugador> <motivo>` — registra una suspension y avisa que los permisos operativos deben retirarse manualmente.
-- `/ordenadmin expulsar <jugador> <motivo>` — revoca el rango y anuncia la expulsion sin divulgar el motivo privado.
+- `/ordenadmin suspender <jugador> <motivo>` — registra una suspensión y avisa que los permisos operativos deben retirarse manualmente.
+- `/ordenadmin expulsar <jugador> <motivo>` — revoca el rango y anuncia la expulsión sin divulgar el motivo privado.
 - `/ordenadmin ver <jugador>` — consulta su rango de equipo.
-- `/ordenadmin lista` — muestra la jerarquia.
+- `/ordenadmin lista` — muestra la jerarquía.
 
-## Persistencia y privacidad
-- `plugins/AETHERIUM-RANGOS-Y-TITULOS/players.yml`: rangos de Heraldos.
+## Archivos persistentes
+- `players.yml`: rangos de Heraldos.
 - `team-ranks.yml`: miembros y rangos del equipo.
-- `team-discipline.yml`: historial privado de acciones, responsables y motivos.
-- Los motivos disciplinarios no se publican en el chat. El anuncio de expulsion protege la privacidad de denunciantes y afectados.
+- `team-discipline.yml`: historial privado de acciones y motivos disciplinarios.
+- `coliseum-data.yml`: eliminaciones, límites anti-farmeo, clasificación y tributos del Coliseo.
+- `coliseum-pending.yml`: objetos de premios pendientes para ganadores desconectados.
 
-**Importante sobre permisos:** este módulo administra los títulos y el registro disciplinario, pero no concede automáticamente permisos Bukkit de moderación, OP, acceso a consola ni permisos de otros plugins. Configura esos permisos por separado con tu sistema de permisos. Al suspender o expulsar, retira también los permisos operativos externos. La suspensión queda registrada, pero no aplica por sí sola un bloqueo temporal de permisos.
+Los motivos disciplinarios no se publican en el chat. Los anuncios de expulsión protegen la privacidad de denunciantes y afectados.
 
-Las sanciones deben basarse en una revisión responsable de los hechos. Evita publicar datos personales o detalles que identifiquen a una persona afectada.
+**Importante sobre permisos:** el módulo de jerarquía administra títulos y registros, pero no concede automáticamente permisos Bukkit de moderación, OP, acceso a consola ni permisos de otros plugins. Configura esos permisos por separado.
+
+**Alcance de esta versión:** esta actualización implementa el registro de la región, rangos PvP, contador anti-farmeo, clasificación diaria, tributos y entrega de premios. La interfaz visual de selección de arsenal, las armaduras cosméticas y los modelos/emblemas requieren su integración visual posterior; no se presentan como funciones ya terminadas en este JAR.
 
 ## Compilar
 Requiere Java 21 y Gradle:
