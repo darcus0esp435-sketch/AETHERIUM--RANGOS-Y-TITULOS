@@ -153,3 +153,47 @@ Requiere Java 21 y Gradle:
 gradle clean test build
 ```
 El JAR se genera en `build/libs/`.
+
+
+## Sistema de Gremios (v1.3.0)
+
+Los gremios son organizaciones de jugadores independientes de los rangos de aventurero, PvP, Heraldos y equipo. Cada jugador puede pertenecer a un solo gremio. Los gremios admiten hasta 30 integrantes en esta primera versión.
+
+### Jerarquía de seis rangos
+
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aspirante | El que Busca su Lugar |
+| 2 | Miembro | El Vinculado al Gremio |
+| 3 | Veterano | El Forjado en Aventuras |
+| 4 | Oficial | El Guardián del Pacto |
+| 5 | Submaestro | La Mano del Maestro |
+| 6 | Maestro de Gremio | El Fundador de un Legado |
+
+El fundador comienza como Maestro de Gremio. Quien acepta una invitación ingresa como Aspirante. El Maestro puede transferir voluntariamente el liderazgo a otro integrante; el anterior queda como Submaestro. Solo el Maestro puede disolver el gremio.
+
+### Permisos internos
+
+- Maestro: control completo del gremio y transferencia/disolución.
+- Submaestro: invita, asciende, degrada y expulsa integrantes de rango inferior.
+- Oficial, Veterano, Miembro y Aspirante: sin autoridad administrativa en esta primera versión.
+- Un administrador de gremio no puede modificar ni expulsar a alguien de rango igual o superior al suyo.
+- Las invitaciones vencen a los 2 minutos.
+- El límite inicial es de 30 integrantes por gremio.
+- Los datos se guardan en `plugins/AETHERIUM-RANGOS-Y-TITULOS/guilds.yml` y sobreviven reinicios.
+
+### Comandos de gremio
+
+- `/gremio crear <nombre>` — funda un gremio (nombre de 3 a 16 caracteres, sin espacios).
+- `/gremio invitar <jugador>` — envía invitación a un jugador conectado.
+- `/gremio aceptar` / `/gremio rechazar` — responde a una invitación.
+- `/gremio info [nombre]` — muestra información del gremio.
+- `/gremio miembros` — lista integrantes y rangos.
+- `/gremio ascender <jugador>` / `/gremio degradar <jugador>` — cambia un nivel.
+- `/gremio expulsar <jugador>` — retira a un integrante de rango inferior.
+- `/gremio transferir <jugador>` — transfiere el liderazgo (solo Maestro).
+- `/gremio salir` — abandona el gremio (el Maestro debe transferir o disolver).
+- `/gremio disolver` — disuelve el gremio (solo Maestro).
+- `/gremio ayuda` — muestra los comandos.
+
+Esta versión implementa gestión básica de gremios y rangos internos. No incluye todavía territorios, bancos, cofres compartidos, guerras, misiones, interfaz visual ni integración con economía.
