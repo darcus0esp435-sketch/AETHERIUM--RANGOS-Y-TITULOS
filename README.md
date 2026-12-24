@@ -199,13 +199,13 @@ El fundador comienza como Maestro de Gremio. Quien acepta una invitación ingres
 Esta versión implementa gestión básica de gremios y rangos internos. No incluye todavía territorios, bancos, cofres compartidos, guerras, misiones, interfaz visual ni integración con economía.
 
 
-## Anuncios oficiales (v1.4.0)
+## Anuncios oficiales (v1.4.1)
 
 Los anuncios se guardan en `plugins/AETHERIUM-RANGOS-Y-TITULOS/announcements.yml`. El administrador puede publicar cualquiera de los mensajes guardados, crear un anuncio rápido de una línea o editar el archivo para añadir mensajes propios.
 
 Mensajes incluidos:
 - `decreto_nobleza`: decreto oficial de fundación del Sistema de Nobleza.
-- `noble_obtenido`: reconocimiento público al jugador que recibe un título nobiliario.
+- `noble_obtenido`: reconocimiento público al jugador que recibe un título nobiliario.\n- `comerciante_novato`: bienvenida pública al jugador que obtiene el rango inicial Comerciante.
 
 Variables disponibles: `%player%` y `%rank%`.
 
@@ -222,4 +222,4 @@ Ejemplos:
 
 Para crear más anuncios, copia la estructura de un mensaje en `announcements.yml`, asigna un identificador nuevo y añade sus líneas bajo `lines`. Luego ejecuta `/anuncios recargar`.
 
-El anuncio de obtención es una plantilla manual: se publica cuando el administrador lo solicita. La asignación automática de títulos nobiliarios se implementará junto con el futuro sistema de nobleza.
+Los anuncios de esta versión son plantillas publicables por administración. `comerciante_novato` queda preparado para usarse cuando se implemente la asignación de rangos comerciales; todavía no existe una asignación automática comercial en este plugin. La asignación automática de títulos nobiliarios se integrará junto con el futuro sistema de nobleza.
