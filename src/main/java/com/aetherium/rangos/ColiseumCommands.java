@@ -167,6 +167,9 @@ public final class ColiseumCommands implements CommandExecutor, TabCompleter {
         player.sendMessage(AetheriumRanksPlugin.color("&e/coliseo tributo objeto &7- Ofrece el objeto de tu mano."));
         player.sendMessage(AetheriumRanksPlugin.color("&e/coliseo tributo dinero <cantidad> &7- Ofrece dinero (requiere Vault)."));
         player.sendMessage(AetheriumRanksPlugin.color("&e/coliseo cobrar &7- Reclama premios pendientes."));
+        if (player.hasPermission("aetherium.coliseum.admin")) {
+            player.sendMessage(AetheriumRanksPlugin.color("&6Administración: &f/pvp pos1 &7| &f/pvp pos2 &7| &f/pvp cyl <radio> <altura> <arriba|abajo|centrado> &7| &f/pvp activar &7| &f/pvp desactivar"));
+        }
     }
 
     @Override
