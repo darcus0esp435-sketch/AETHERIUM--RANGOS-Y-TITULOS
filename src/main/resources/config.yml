@@ -42,3 +42,30 @@ messages:
   invalid-rank: "&cEse rango no existe. Usa /rangoadmin lista."
   player-not-found: "&cJugador no encontrado."
   no-permission: "&cNo tienes permiso para hacer eso."
+
+# Coliseo PvP: la zona debe configurarse con /coliseoadmin pos1, pos2 y activar.
+# Solo cuentan muertes entre jugadores dentro de este cubo y en este mundo.
+coliseum:
+  region:
+    enabled: false
+    world: ""
+    pos1: {}
+    pos2: {}
+  anti-farm:
+    max-kills-per-opponent: 3
+    window-milliseconds: 3600000
+  ranks:
+    aspirante: 0
+    duelista: 10
+    gladiador: 30
+    campeon: 75
+    senor_guerra: 150
+    soberano_guerra: 300
+  tournament:
+    duration-milliseconds: 86400000
+    one-tribute-per-player: true
+    tie-policy: "share"
+  tribute:
+    items-enabled: true
+    money-enabled: true
+    money-requires-vault: true
