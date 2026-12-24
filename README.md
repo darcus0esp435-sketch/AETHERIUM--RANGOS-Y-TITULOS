@@ -449,3 +449,15 @@ Los mensajes de reconocimiento están disponibles en `announcements.yml` y puede
 - Fuerzas Imperiales: `legionario_imperial_reconocido`, `soldado_imperial_reconocido`, `centurion_imperial_reconocido`, `tribuno_imperial_reconocido`, `prefecto_imperial_reconocido`, `legado_imperial_reconocido`, `mariscal_imperial_reconocido`, `alto_mariscal_imperial_reconocido`.
 
 **Estado:** jerarquías y mensajes documentados. La asignación de rangos, permisos, cadena de mando y ascensos dentro del plugin todavía requiere implementación.
+
+
+### Implementación en el plugin (versión 1.6.0)
+- Las asignaciones de Guardia Real y Fuerzas Imperiales se guardan por UUID en `military-data.yml`.
+- Cada jugador puede pertenecer a una sola de estas dos ramas a la vez. Una nueva asignación reemplaza la anterior.
+- Los rangos se conceden manualmente por la administración; no hay ascensos automáticos por experiencia ni ventajas de combate.
+- Cada asignación publica el anuncio configurado para ese rango.
+- `/militar perfil` muestra tu rama y rango; `/militar lista` enumera ambas jerarquías.
+- `/militaradmin asignar <jugador> <guardia_real|fuerzas_imperiales> <id-rango>` asigna o cambia el rango de un jugador conectado.
+- `/militaradmin quitar <jugador>` retira la asignación; `/militaradmin lista` muestra los identificadores válidos.
+- Los comandos administrativos requieren `aetherium.military.admin` (OP por defecto).
+- Estas ramas no modifican rangos de aventurero, nobleza, gremios ni rangos honoríficos.
