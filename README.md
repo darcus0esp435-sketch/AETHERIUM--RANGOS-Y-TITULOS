@@ -27,6 +27,8 @@ Aevian, El Arquitecto, permanece fuera y por encima de esta jerarquía.
 
 ## Rangos PvP del Coliseo
 
+**Seguridad del terreno:** configurar `pos1`, `pos2` o `cyl` únicamente guarda coordenadas y límites en `config.yml`. Activar/desactivar solo habilita o deshabilita la detección de jugadores dentro de la región. Estos comandos no colocan, rompen, reemplazan, regeneran ni eliminan bloques; tampoco usan herramientas de edición de mundos.
+
 Los rangos se desbloquean automáticamente por eliminaciones válidas acumuladas de forma permanente:
 
 | Rango | Eliminaciones válidas |
@@ -70,11 +72,15 @@ Para tributos monetarios se necesita Vault y un plugin de economía compatible. 
 Con permiso OP o `aetherium.coliseum.admin), el administrador puede elegir una de estas dos formas:
 
 **Opción A — Rectangular/cuadrada (dos esquinas):**
+
+Los alias nuevos son `/pvp pos1`, `/pvp pos2` y `/pvp activar` (se mantienen los comandos antiguos por compatibilidad).
 1. Situarse en una esquina inferior del área y ejecutar `/coliseoadmin pos1`.
 2. Ir a la esquina opuesta, incluyendo la altura que delimita el techo, y ejecutar `/coliseoadmin pos2`.
 3. Ejecutar `/coliseoadmin activar`.
 
 **Opción B — Circular (cilindro):**
+
+Usar `/pvp cyl <radio> <altura> [arriba|abajo|centrado]` (también se conserva `/cyl` por compatibilidad).
 1. Situarse en el centro horizontal del círculo, a la altura donde debe comenzar la zona.
 2. Ejecutar `/cyl <radio> <alto> [arriba|abajo|centrado]`.
    - `radio`: distancia desde el centro hasta el borde, en bloques (1 a 500).
