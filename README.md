@@ -67,16 +67,33 @@ Al alcanzar el umbral, el plugin asigna el nuevo rango automáticamente y anunci
 Para tributos monetarios se necesita Vault y un plugin de economía compatible. Sin Vault siguen funcionando los tributos de objetos y los rangos PvP.
 
 ### Configurar la región oficial
-Con permiso OP o `aetherium.coliseum.admin`, un administrador debe situarse en las dos esquinas opuestas del área que contará como Coliseo:
+Con permiso OP o `aetherium.coliseum.admin), el administrador puede elegir una de estas dos formas:
 
-1. `/coliseoadmin pos1`
-2. Ir a la esquina opuesta, en el mismo mundo.
-3. `/coliseoadmin pos2`
-4. `/coliseoadmin activar`
+**Opción A — Rectangular/cuadrada (dos esquinas):**
+1. Situarse en una esquina inferior del área y ejecutar `/coliseoadmin pos1`.
+2. Ir a la esquina opuesta, incluyendo la altura que delimita el techo, y ejecutar `/coliseoadmin pos2`.
+3. Ejecutar `/coliseoadmin activar`.
 
-Para apagar el registro temporalmente: `/coliseoadmin desactivar`.
+**Opción B — Circular (cilindro):**
+1. Situarse en el centro horizontal del círculo, a la altura donde debe comenzar la zona.
+2. Ejecutar `/cyl <radio> <alto> [arriba|abajo|centrado]`.
+   - `radio`: distancia desde el centro hasta el borde, en bloques (1 a 500).
+   - `alto`: altura vertical, en bloques (1 a 384).
+   - `arriba`: desde tus pies hacia arriba (opción predeterminada).
+   - `abajo`: desde tus pies hacia abajo.
+   - `centrado`: reparte la altura por encima y por debajo de tu posición.
+3. Ejecutar `/coliseoadmin activar`.
 
-Hasta activar una región válida, ninguna eliminación suma progreso. La región se guarda en `plugins/AETHERIUM-RANGOS-Y-TITULOS/config.yml`.
+También está disponible `/coliseoadmin cyl <radio> <alto> [arriba|abajo|centrado]`.
+
+Ejemplos:
+- `/cyl 30 20` — círculo de radio 30 y altura 20 bloques hacia arriba desde tu posición.
+- `/cyl 25 12 abajo` — radio 25 y 12 bloques hacia abajo.
+- `/cyl 40 30 centrado` — radio 40 y 30 bloques de alto, centrados verticalmente.
+
+El cilindro es circular en el plano horizontal y recto en sus paredes; no es una esfera. Al definir una forma, la región se desactiva hasta que se ejecute `/coliseoadmin activar`. Para apagar el registro temporalmente: `/coliseoadmin desactivar`.
+
+Hasta activar una región válida, ninguna eliminación suma progreso. La forma, el mundo y sus dimensiones se guardan en `plugins/AETHERIUM-RANGOS-Y-TITULOS/config.yml`.
 
 ### Comandos de jugadores
 - `/coliseo perfil` — rango permanente, eliminaciones y progreso.
