@@ -24,6 +24,10 @@ public final class ColiseumCommands implements CommandExecutor, TabCompleter {
             System.arraycopy(args, 0, cylinderArgs, 1, args.length);
             return admin(sender, cylinderArgs);
         }
+        // /pvp es alias de /coliseo: los subcomandos de configuración se enrutan aquí.
+        if (args.length > 0 && java.util.Set.of("pos1", "pos2", "cyl", "cilindro", "activar", "desactivar").contains(args[0].toLowerCase(Locale.ROOT))) {
+            return admin(sender, args);
+        }
         if (!(sender instanceof Player player)) {
             sender.sendMessage("Este comando solo puede usarlo un jugador.");
             return true;
@@ -106,7 +110,7 @@ public final class ColiseumCommands implements CommandExecutor, TabCompleter {
             return true;
         }
         if (args.length == 0) {
-            sender.sendMessage(AetheriumRanksPlugin.color("&e/coliseoadmin pos1|pos2|cyl <radio> <alto> [arriba|abajo|centrado]|activar"));
+            sender.sendMessage(AetheriumRanksPlugin.color("&eConfigura con /pvp pos1, /pvp pos2 o /pvp cyl <radio> <altura> <arriba|abajo|centrado>; luego /pvp activar."));
             return true;
         }
         switch (args[0].toLowerCase(Locale.ROOT)) {
@@ -116,8 +120,8 @@ public final class ColiseumCommands implements CommandExecutor, TabCompleter {
             }
             case "cyl", "cilindro" -> {
                 if (args.length < 3 || args.length > 4) {
-                    player.sendMessage(AetheriumRanksPlugin.color("&eUsa: &f/coliseoadmin cyl <radio> <alto> [arriba|abajo|centrado]"));
-                    player.sendMessage(AetheriumRanksPlugin.color("&7También puedes usar: &f/cyl <radio> <alto> [arriba|abajo|centrado]"));
+                    player.sendMessage(AetheriumRanksPlugin.color("&eUsa: &f/pvp cyl <radio> <altura> <arriba|abajo|centrado>"));
+                    player.sendMessage(AetheriumRanksPlugin.color("&7Ejemplo: &f/pvp cyl 30 20 arriba &7(círculo de radio 30 y 20 bloques hacia arriba desde tu posición)."));
                     return true;
                 }
                 int radius;
@@ -140,18 +144,18 @@ public final class ColiseumCommands implements CommandExecutor, TabCompleter {
                 }
                 player.sendMessage(AetheriumRanksPlugin.color("&aCilindro PvP definido alrededor de tu posición: &fradio " + radius
                         + " &ay &faltura " + height + " &a(" + direction + ")."));
-                player.sendMessage(AetheriumRanksPlugin.color("&eLa zona quedó desactivada mientras se define. Ejecuta &f/coliseoadmin activar &epara habilitarla."));
+                player.sendMessage(AetheriumRanksPlugin.color("&eLa zona quedó desactivada mientras se define. Ejecuta &f/pvp activar &epara habilitarla."));
             }
             case "activar" -> {
                 if (coliseum.enableRegion()) player.sendMessage(AetheriumRanksPlugin.color("&aZona oficial del Coliseo activada."));
-                else player.sendMessage(AetheriumRanksPlugin.color("&cFaltan las dos esquinas de la región."));
+                else player.sendMessage(AetheriumRanksPlugin.color("&cLa región no está completa. Usa /pvp pos1 y /pvp pos2, o define un cilindro con /pvp cyl."));
             }
             case "desactivar" -> {
                 plugin.getConfig().set("coliseum.region.enabled", false);
                 plugin.saveConfig();
                 player.sendMessage(AetheriumRanksPlugin.color("&eZona PvP del Coliseo desactivada."));
             }
-            default -> player.sendMessage(AetheriumRanksPlugin.color("&e/coliseoadmin pos1|pos2|cyl <radio> <alto> [arriba|abajo|centrado]|activar|desactivar"));
+            default -> player.sendMessage(AetheriumRanksPlugin.color("&eComandos: &f/pvp pos1 &7| &f/pvp pos2 &7| &f/pvp cyl <radio> <altura> <arriba|abajo|centrado> &7| &f/pvp activar &7| &f/pvp desactivar"));
         }
         return true;
     }
@@ -167,7 +171,7 @@ public final class ColiseumCommands implements CommandExecutor, TabCompleter {
 
     @Override
     public java.util.List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (command.getName().equalsIgnoreCase("coliseoadmin")) {
+        if (command.getName().equalsIgnoreCase("coliseoadmin") || (args.length > 0 && java.util.Set.of("pos1", "pos2", "cyl", "cilindro", "activar", "desactivar").contains(args[0].toLowerCase(Locale.ROOT)))) {
             if (args.length == 1) return java.util.List.of("pos1", "pos2", "cyl", "activar", "desactivar");
             if (args.length == 4 && args[0].equalsIgnoreCase("cyl")) return java.util.List.of("arriba", "abajo", "centrado");
             return java.util.List.of();
