@@ -240,3 +240,29 @@ announcements:
       - ""
       - "&e¡Que comiencen las grandes invenciones!"
       - "&8&m---------------------------------------------"
+
+  carpintero_novato:
+    description: "Reconocimiento al jugador que inicia su especialización como Carpintero."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL ARTE DE LA MADERA DESPIERTA ༻"
+      - ""
+      - "&d%player% &fha comenzado su camino como &6Carpintero&f."
+      - "&7Que sus manos transformen simples troncos en obras extraordinarias, que sus construcciones resistan el paso de los siglos y que cada pieza refleje la maestría de su creador."
+      - ""
+      - "&e¡Que comience el trabajo de la madera!"
+      - "&8&m---------------------------------------------"
+
+
+  artesano_ascenso:
+    description: "Reconocimiento público al jugador que asciende en una especialización artesanal."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ ASCENSO DE UN ARTESANO ༻"
+      - ""
+      - "&d%player% &fha alcanzado un nuevo grado de maestría: &6&l%rank%&f."
+      - "&7Su dedicación, práctica y trabajo han elevado su oficio. Que sus próximas creaciones honren el conocimiento que ha conquistado."
+      - ""
+      - "&e¡AETHERIUM reconoce su progreso!"
+      - "&8&m---------------------------------------------"
+
