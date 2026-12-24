@@ -1,0 +1,44 @@
+# Sistema separado de los rangos de aventurero.
+# No modificar ni importar progresion, nivel, clase o rango de combate.
+settings:
+  chat-prefix: "&8[&5AETHERIUM&8] "
+  show-rank-in-player-list: true
+  show-rank-in-display-name: true
+  announce-on-join: true
+
+ranks:
+  heraldo:
+    display-name: "&fHeraldo"
+    epithet: "&7El Portador de Historias"
+    priority: 1
+    prefix: "&8[&fHeraldo&8] "
+    lore:
+      - "&7Toda leyenda comienza con alguien dispuesto a contarla."
+      - "&fAevian reconoce a quienes llevan las historias de AETHERIUM"
+      - "&fhacia tierras desconocidas."
+  heraldo_real:
+    display-name: "&6Heraldo Real"
+    epithet: "&5El Mensajero de los Reinos"
+    priority: 2
+    prefix: "&8[&6Heraldo Real&8] "
+    lore:
+      - "&7Algunos cuentan lo que ven. Otros consiguen que mundos enteros quieran verlo."
+      - "&fReconocido por su constancia, compromiso y por reunir viajeros"
+      - "&fde todos los reinos alrededor de las historias de AETHERIUM."
+  heraldo_celestial:
+    display-name: "&bHeraldo Celestial"
+    epithet: "&eEl Testigo de las Eras"
+    priority: 3
+    prefix: "&8[&bHeraldo Celestial&8] "
+    lore:
+      - "&7Incluso cuando los mundos olviden sus nombres, sus historias permanecerán."
+      - "&fUn nombre inscrito entre quienes acompañaron grandes acontecimientos"
+      - "&fy expandieron el eco de AETHERIUM más allá de sus fronteras."
+
+messages:
+  no-rank: "&7Aun no tienes un titulo honorifico."
+  assigned: "&aSe te ha concedido el titulo: &f%rank%"
+  removed: "&eTu titulo honorifico ha sido retirado."
+  invalid-rank: "&cEse rango no existe. Usa /rangoadmin lista."
+  player-not-found: "&cJugador no encontrado."
+  no-permission: "&cNo tienes permiso para hacer eso."
