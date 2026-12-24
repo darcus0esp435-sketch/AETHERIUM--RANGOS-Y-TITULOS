@@ -28,6 +28,6 @@ jobs:
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: AETHERIUM-RANGOS-Y-TITULOS-1.4.5
+          name: AETHERIUM-RANGOS-Y-TITULOS-1.5.0
           path: build/libs/*.jar
           if-no-files-found: error
