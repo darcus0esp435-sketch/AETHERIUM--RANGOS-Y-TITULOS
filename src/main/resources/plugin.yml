@@ -3,7 +3,7 @@ version: '${version}'
 main: com.aetherium.rangos.AetheriumRanksPlugin
 api-version: '1.21'
 author: Aevian
-description: Heraldos, jerarquia del equipo y progresion PvP del Coliseo de AETHERIUM.
+description: Heraldos, jerarquia del equipo, Coliseo PvP y gremios de AETHERIUM.
 softdepend: [Vault]
 commands:
   rangos:
@@ -27,9 +27,12 @@ commands:
     usage: /coliseoadmin <pos1|pos2|cyl|activar|desactivar> (compatibilidad)
     permission: aetherium.coliseum.admin
   cyl:
-    description: Define una zona PvP circular/cilíndrica centrada en tu posición.
+    description: Define una zona PvP circular/cilindrica centrada en tu posicion.
     usage: /cyl <radio> <altura> [arriba|abajo|centrado] (compatibilidad)
     permission: aetherium.coliseum.admin
+  gremio:
+    description: Crea y administra gremios y sus jerarquias internas.
+    usage: /gremio <crear|invitar|aceptar|rechazar|info|miembros|ascender|degradar|expulsar|transferir|salir|disolver|ayuda>
 permissions:
   aetherium.rangos.admin:
     description: Administra los rangos honorificos y titulos sociales.
