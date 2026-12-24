@@ -9,6 +9,7 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
     private PvpColiseumService pvpColiseumService;
     private GuildService guildService;
     private AnnouncementService announcementService;
+    private ArtisanService artisanService;
 
     @Override
     public void onEnable() {
@@ -26,6 +27,8 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
         this.guildService.load();
         this.announcementService = new AnnouncementService(this);
         this.announcementService.load();
+        this.artisanService = new ArtisanService(this);
+        this.artisanService.load();
 
         RankCommands commands = new RankCommands(this, rankService);
         registerCommand("rangos", commands);
@@ -37,13 +40,15 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
         registerCommand("coliseoadmin", coliseumCommands);
         registerCommand("gremio", new GuildCommand(this, guildService));
         registerCommand("anuncios", new AnnouncementCommand(announcementService));
+        registerCommand("artesano", new ArtisanCommand(artisanService));
 
         getServer().getPluginManager().registerEvents(new RankListener(this, rankService), this);
         getServer().getPluginManager().registerEvents(new ColiseumListener(pvpColiseumService), this);
+        getServer().getPluginManager().registerEvents(new ArtisanListener(artisanService), this);
         getServer().getScheduler().runTaskTimer(this, pvpColiseumService::settleExpiredSeason, 1200L, 1200L);
         getServer().getScheduler().runTaskLater(this, pvpColiseumService::reloadEconomy, 40L);
 
-        getLogger().info("AETHERIUM-RANGOS-Y-TITULOS habilitado. Heraldos, equipo, Coliseo PvP, gremios y anuncios.");
+        getLogger().info("AETHERIUM-RANGOS-Y-TITULOS habilitado. Heraldos, equipo, Coliseo PvP, gremios, artesanos y anuncios.");
     }
 
     private void registerCommand(String name, org.bukkit.command.CommandExecutor executor) {
@@ -62,6 +67,7 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
         if (teamOrderService != null) teamOrderService.save();
         if (pvpColiseumService != null) pvpColiseumService.save();
         if (guildService != null) guildService.save();
+        if (artisanService != null) artisanService.save();
     }
 
     public RankService getRankService() { return rankService; }
@@ -69,6 +75,7 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
     public PvpColiseumService getPvpColiseumService() { return pvpColiseumService; }
     public GuildService getGuildService() { return guildService; }
     public AnnouncementService getAnnouncementService() { return announcementService; }
+    public ArtisanService getArtisanService() { return artisanService; }
 
     public static String color(String text) {
         return org.bukkit.ChatColor.translateAlternateColorCodes('&', text == null ? "" : text);
