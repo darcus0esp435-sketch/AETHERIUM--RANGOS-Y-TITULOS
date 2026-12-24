@@ -30,6 +30,7 @@ public final class AetheriumRanksPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new RankListener(this, rankService), this);
         getServer().getPluginManager().registerEvents(new ColiseumListener(pvpColiseumService), this);
         getServer().getScheduler().runTaskTimer(this, pvpColiseumService::settleExpiredSeason, 1200L, 1200L);
+        getServer().getScheduler().runTaskLater(this, pvpColiseumService::reloadEconomy, 40L);
 
         getLogger().info("AETHERIUM-RANGOS-Y-TITULOS habilitado. Heraldos, jerarquia del equipo y Coliseo PvP independientes.");
     }
