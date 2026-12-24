@@ -1,5 +1,6 @@
 package com.aetherium.rangos;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.block.BrewingStand;
 import org.bukkit.block.Block;
@@ -92,7 +93,7 @@ public final class ArtisanListener implements Listener {
     public void onBrew(BrewEvent event) {
         UUID uuid = brewingUsers.get(event.getBlock().getLocation().toString());
         if (uuid == null) return;
-        Player player = event.getBlock().getWorld().getServer().getPlayer(uuid);
+        Player player = Bukkit.getPlayer(uuid);
         if (player != null && player.isOnline()) artisans.addExperience(player, "alquimista", 6);
     }
 
