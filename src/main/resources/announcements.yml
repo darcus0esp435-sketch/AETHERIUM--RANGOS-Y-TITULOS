@@ -180,3 +180,63 @@ announcements:
       - ""
       - "&e¡Que las gemas revelen su verdadero valor!"
       - "&8&m---------------------------------------------"
+
+  sastre_novato:
+    description: "Reconocimiento al jugador que inicia su especialización como Sastre."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&d&l༺ EL ARTE DE LOS TEJIDOS DESPIERTA ༻"
+      - ""
+      - "&d%player% &fha comenzado su camino como &dSastre&f."
+      - "&7Que sus manos conviertan telas sencillas en vestiduras extraordinarias, dignas de aventureros, nobles y soberanos."
+      - ""
+      - "&e¡Que comiencen las grandes creaciones!"
+      - "&8&m---------------------------------------------"
+
+  curtidor_novato:
+    description: "Reconocimiento al jugador que inicia su especialización como Curtidor."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ EL ARTE DEL CURTIDO DESPIERTA ༻"
+      - ""
+      - "&d%player% &fha comenzado su camino como &6Curtidor&f."
+      - "&7Que transforme las pieles más humildes y las más extraordinarias en materiales dignos de los grandes artesanos de AETHERIUM."
+      - ""
+      - "&e¡Que comience el trabajo de las pieles!"
+      - "&8&m---------------------------------------------"
+
+  agricultor_novato:
+    description: "Reconocimiento al jugador que inicia su especialización como Agricultor."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&a&l༺ LA TIERRA RECIBE NUEVAS MANOS ༻"
+      - ""
+      - "&d%player% &fha comenzado su camino como &aAgricultor&f."
+      - "&7Que sus semillas se conviertan en abundantes cosechas y que su trabajo alimente a viajeros, aldeas y reinos enteros."
+      - ""
+      - "&e¡Que florezcan los campos de AETHERIUM!"
+      - "&8&m---------------------------------------------"
+
+  encantador_novato:
+    description: "Reconocimiento al jugador que inicia su especialización como Encantador."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&5&l༺ LAS RUNAS REVELAN SUS SECRETOS ༻"
+      - ""
+      - "&d%player% &fha iniciado su camino como &5Encantador&f."
+      - "&7Que descubra los misterios de la magia, que sus encantamientos otorguen nuevas posibilidades a los objetos y que su conocimiento trascienda lo conocido por los mortales."
+      - ""
+      - "&e¡Que despierten los antiguos poderes!"
+      - "&8&m---------------------------------------------"
+
+  ingeniero_novato:
+    description: "Reconocimiento al jugador que inicia su especialización como Ingeniero."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&b&l༺ EL INGENIO TRANSFORMA EL MUNDO ༻"
+      - ""
+      - "&d%player% &fha comenzado su camino como &bIngeniero&f."
+      - "&7Que sus mecanismos desafíen los límites de la imaginación, que sus inventos faciliten la vida de los habitantes y que sus creaciones cambien el destino de AETHERIUM."
+      - ""
+      - "&e¡Que comiencen las grandes invenciones!"
+      - "&8&m---------------------------------------------"
