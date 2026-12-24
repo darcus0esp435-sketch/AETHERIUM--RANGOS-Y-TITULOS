@@ -1,6 +1,5 @@
 package com.aetherium.rangos;
 
-import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
@@ -24,7 +23,7 @@ public final class PvpColiseumService {
     private final List<ItemStack> tributeItems = new ArrayList<>();
     private double tributeMoney;
     private long seasonStarted;
-    private Economy economy;
+    private Object economy;
 
     private static final long HOUR = 3_600_000L;
     private static final long DAY = 86_400_000L;
@@ -81,8 +80,17 @@ public final class PvpColiseumService {
             economy = null;
             return;
         }
-        var registration = Bukkit.getServicesManager().getRegistration(Economy.class);
-        economy = registration == null ? null : registration.getProvider();
+        try {
+            var vault = Bukkit.getPluginManager().getPlugin("Vault");
+            if (vault == null) { economy = null; return; }
+            Class<?> economyClass = Class.forName("net.milkbowl.vault.economy.Economy", true, vault.getClass().getClassLoader());
+            @SuppressWarnings({"rawtypes", "unchecked"})
+            var registration = Bukkit.getServicesManager().getRegistration((Class) economyClass);
+            economy = registration == null ? null : registration.getProvider();
+        } catch (ReflectiveOperationException ex) {
+            economy = null;
+            plugin.getLogger().warning("Vault está presente, pero no se pudo enlazar su proveedor de economía: " + ex.getMessage());
+        }
     }
 
     public void save() {
@@ -161,7 +169,28 @@ public final class PvpColiseumService {
     }
 
     public boolean hasTributed(UUID player) { return tributedPlayers.contains(player); }
-    public boolean canUseMoneyTribute() { return economy != null && economy.isEnabled(); }
+    public boolean canUseMoneyTribute() {
+        if (economy == null) return false;
+        try { return Boolean.TRUE.equals(economy.getClass().getMethod("isEnabled").invoke(economy)); }
+        catch (ReflectiveOperationException ex) { return false; }
+    }
+
+    private boolean economyHas(OfflinePlayer player, double amount) {
+        try { return Boolean.TRUE.equals(economy.getClass().getMethod("has", OfflinePlayer.class, double.class).invoke(economy, player, amount)); }
+        catch (ReflectiveOperationException ex) { return false; }
+    }
+
+    private boolean economyWithdraw(OfflinePlayer player, double amount) {
+        try {
+            Object response = economy.getClass().getMethod("withdrawPlayer", OfflinePlayer.class, double.class).invoke(economy, player, amount);
+            return Boolean.TRUE.equals(response.getClass().getMethod("transactionSuccess").invoke(response));
+        } catch (ReflectiveOperationException ex) { return false; }
+    }
+
+    private void economyDeposit(OfflinePlayer player, double amount) {
+        try { economy.getClass().getMethod("depositPlayer", OfflinePlayer.class, double.class).invoke(economy, player, amount); }
+        catch (ReflectiveOperationException ex) { plugin.getLogger().severe("No se pudo entregar el tributo monetario: " + ex.getMessage()); }
+    }
     public double getTributeMoney() { return tributeMoney; }
     public int getTributeItemCount() { return tributeItems.stream().mapToInt(ItemStack::getAmount).sum(); }
     public long getSeasonEndsAt() { return seasonStarted + DAY; }
@@ -181,9 +210,8 @@ public final class PvpColiseumService {
     public boolean depositMoney(Player player, double amount) {
         settleExpiredSeason();
         if (!canUseMoneyTribute() || hasTributed(player.getUniqueId()) || amount <= 0
-                || !Double.isFinite(amount) || !economy.has(player, amount)) return false;
-        var response = economy.withdrawPlayer(player, amount);
-        if (!response.transactionSuccess()) return false;
+                || !Double.isFinite(amount) || !economyHas(player, amount)) return false;
+        if (!economyWithdraw(player, amount)) return false;
         tributeMoney += amount;
         tributedPlayers.add(player.getUniqueId());
         save();
@@ -235,7 +263,7 @@ public final class PvpColiseumService {
             double share = tributeMoney / winners.size();
             for (UUID winner : winners) {
                 OfflinePlayer offline = Bukkit.getOfflinePlayer(winner);
-                economy.depositPlayer(offline, share);
+                economyDeposit(offline, share);
             }
             tributeMoney = 0;
         }
