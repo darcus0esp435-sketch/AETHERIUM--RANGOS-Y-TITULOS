@@ -100,3 +100,23 @@ announcements:
       - "&d༺ El mundo decidirá qué hacer contigo. ༻"
       - "&6Aevian &7— &fEl Arquitecto de AETHERIUM"
       - "&8&m---------------------------------------------"
+
+  cazador_reconocido:
+    description: "Reconocimiento público al jugador que obtiene un rango de cazador."
+    lines:
+      - "&8&m---------------------------------------------"
+      - "&6&l༺ RECONOCIMIENTO AL CAZADOR ༻"
+      - ""
+      - "&fLas criaturas de AETHERIUM conocen el miedo, pero pocas veces encuentran a alguien capaz de enfrentarlas."
+      - ""
+      - "&d%player% &fha sido reconocido con el rango de &6&l%rank%&f."
+      - ""
+      - "&7Sus cacerías, victorias y enfrentamientos contra criaturas cada vez más peligrosas han demostrado su determinación."
+      - ""
+      - "&fQue sus próximas presas sean dignas de su nombre y que ningún monstruo detenga su camino."
+      - ""
+      - "&e¡Que comience la cacería!"
+      - ""
+      - "&d༺ El mundo decidirá qué hacer contigo. ༻"
+      - "&6Aevian &7— &fEl Arquitecto de AETHERIUM"
+      - "&8&m---------------------------------------------"
