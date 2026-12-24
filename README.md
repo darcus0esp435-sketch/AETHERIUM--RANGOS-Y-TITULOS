@@ -199,7 +199,7 @@ El fundador comienza como Maestro de Gremio. Quien acepta una invitación ingres
 Esta versión implementa gestión básica de gremios y rangos internos. No incluye todavía territorios, bancos, cofres compartidos, guerras, misiones, interfaz visual ni integración con economía.
 
 
-## Anuncios oficiales (v1.4.5)
+## Anuncios oficiales (v1.5.0)
 
 Los anuncios se guardan en `plugins/AETHERIUM-RANGOS-Y-TITULOS/announcements.yml`. El administrador puede publicar cualquiera de los mensajes guardados, crear un anuncio rápido de una línea o editar el archivo para añadir mensajes propios.
 
@@ -219,6 +219,8 @@ Mensajes incluidos:
 - `agricultor_novato`: reconocimiento al iniciar la especialización de Agricultor.
 - `encantador_novato`: reconocimiento al iniciar la especialización de Encantador.
 - `ingeniero_novato`: reconocimiento al iniciar la especialización de Ingeniero.
+- `carpintero_novato`: reconocimiento al iniciar la especialización de Carpintero.
+- `artesano_ascenso`: reconocimiento al ascender en cualquier especialización artesanal.
 
 Variables disponibles: `%player%` y `%rank%`.
 
@@ -235,12 +237,112 @@ Ejemplos:
 
 Para crear más anuncios, copia la estructura de un mensaje en `announcements.yml`, asigna un identificador nuevo y añade sus líneas bajo `lines`. Luego ejecuta `/anuncios recargar`.
 
-Los anuncios de esta versión son plantillas publicables por administración. `comerciante_novato`, `explorador_reconocido`, `cazador_reconocido` y los diez anuncios de especialización artesanal son plantillas publicables por administración. Quedan preparados para conectarse a los futuros sistemas de rangos comerciales, de exploración y de cacería; todavía no existe asignación automática para esos rangos en este plugin. La asignación automática de títulos nobiliarios se integrará junto con el futuro sistema de nobleza.
+Los anuncios de esta versión son plantillas publicables por administración. Los anuncios de inicio y ascenso de Artesanos también se activan automáticamente mediante el sistema de progresión artesanal. Los anuncios comerciales, de exploración, cacería y nobleza siguen siendo plantillas administrativas hasta que se implementen sus respectivos sistemas automáticos.
 
 
-## Especializaciones artesanales propuestas
+## Sistema de Artesanos (v1.5.0)
 
-Cada oficio tiene una progresión independiente de ocho niveles. El progreso de una especialización no aumenta los rangos de las demás. Esta sección documenta los rangos diseñados; no significa que el seguimiento automático de fabricación o profesión ya esté implementado.
+Cada oficio tiene una progresión independiente de ocho niveles. El progreso de una especialización no aumenta los rangos de las demás. La experiencia se obtiene mediante actividades verificables del oficio; los ascensos se conceden automáticamente y se guardan en artisan-data.yml.
+
+### Rangos de las especializaciones
+
+
+### Herrero
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aprendiz de Herrero | El Aprendiz de la Forja |
+| 2 | Herrero | El Trabajador del Metal |
+| 3 | Herrero Experimentado | El Forjador de Herramientas |
+| 4 | Herrero Veterano | El Maestro del Yunque |
+| 5 | Especialista Metalúrgico | El Artífice de Armas y Armaduras |
+| 6 | Gran Herrero | El Forjador de Reliquias |
+| 7 | Maestro Herrero | El Señor de la Forja |
+| 8 | Herrero Legendario | Aquel que Forja Leyendas |
+
+### Alquimista
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aprendiz de Alquimista | El Recolector de Esencias |
+| 2 | Alquimista | El Preparador de Mezclas |
+| 3 | Alquimista Experimentado | El Conocedor de Reacciones |
+| 4 | Alquimista Veterano | El Maestro de las Pociones |
+| 5 | Especialista Alquímico | El Creador de Elixires |
+| 6 | Gran Alquimista | El Destilador de Esencias Raras |
+| 7 | Maestro Alquimista | El Señor de la Transmutación |
+| 8 | Alquimista Legendario | Aquel que Domina lo Imposible |
+
+### Constructor
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aprendiz de Constructor | El Primer Ladrillo |
+| 2 | Constructor | El Levantador de Estructuras |
+| 3 | Constructor Experimentado | El Diseñador de Edificaciones |
+| 4 | Constructor Veterano | El Maestro de las Obras |
+| 5 | Especialista en Construcción | El Arquitecto de Grandes Proyectos |
+| 6 | Gran Constructor | El Creador de Monumentos |
+| 7 | Maestro Constructor | El Señor de las Construcciones |
+| 8 | Constructor Legendario | Aquel que Da Forma a los Reinos |
+
+### Cocinero
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aprendiz de Cocinero | El Primer Plato |
+| 2 | Cocinero | El Preparador de Banquetes |
+| 3 | Cocinero Experimentado | El Creador de Recetas |
+| 4 | Cocinero Veterano | El Maestro de la Cocina |
+| 5 | Especialista Culinario | El Artífice de Sabores |
+| 6 | Gran Cocinero | El Proveedor de Grandes Mesas |
+| 7 | Maestro Cocinero | El Señor de los Fogones |
+| 8 | Cocinero Legendario | Aquel que Alimenta Leyendas |
+
+### Joyero
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aprendiz de Joyero | El Buscador de Gemas |
+| 2 | Joyero | El Tallador de Piedras Preciosas |
+| 3 | Joyero Experimentado | El Creador de Joyas |
+| 4 | Joyero Veterano | El Maestro de los Metales Nobles |
+| 5 | Especialista en Gemas | El Artífice de Tesoros |
+| 6 | Gran Joyero | El Creador de Reliquias |
+| 7 | Maestro Joyero | El Señor de las Joyas |
+| 8 | Joyero Legendario | Aquel que Da Brillo a las Leyendas |
+
+### Carpintero
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aprendiz de Carpintero | El Aprendiz de la Madera |
+| 2 | Carpintero | El Tallador de Maderas |
+| 3 | Carpintero Experimentado | El Creador de Muebles |
+| 4 | Carpintero Veterano | El Maestro de la Ebanistería |
+| 5 | Especialista en Madera | El Diseñador de Obras de Madera |
+| 6 | Gran Carpintero | El Artífice de Grandes Estructuras |
+| 7 | Maestro Carpintero | El Señor de la Madera |
+| 8 | Carpintero Legendario | Aquel que Da Forma a la Eternidad |
+
+
+### Cómo se obtiene experiencia
+- Herrero: fabricar armas, herramientas y armaduras.
+- Alquimista: fabricar ingredientes alquímicos y completar preparaciones en soportes de pociones.
+- Constructor: colocar bloques en modo supervivencia o aventura.
+- Cocinero: fabricar alimentos y recetas culinarias.
+- Joyero: fabricar objetos que utilicen gemas y metales preciosos.
+- Carpintero: fabricar y colocar piezas de madera.
+- Sastre: fabricar lana, alfombras, camas, estandartes y tintes.
+- Curtidor: fabricar objetos de cuero, armaduras de cuero y monturas.
+- Agricultor: cosechar cultivos que hayan alcanzado su madurez.
+- Encantador: aplicar encantamientos a objetos.
+- Ingeniero: fabricar y colocar mecanismos de redstone, raíles y dispositivos.
+- No se obtiene experiencia en creativo ni espectador.
+- Cada especialización tiene un límite inicial de 200 EXP por día para reducir el farmeo repetitivo. El límite se reinicia diariamente.
+- Los umbrales acumulados de nivel son configurables en config.yml: [0, 100, 300, 600, 1000, 1500, 2200, 3000].
+- La experiencia y el nivel de cada oficio se guardan por UUID en artisan-data.yml.
+
+### Comandos
+- /artesano perfil — consulta tus especializaciones, niveles y experiencia.
+- /artesano perfil <jugador> — consulta el perfil artesanal de otro jugador.
+- /artesano oficios — muestra las especializaciones disponibles.
+
+La primera actividad válida inicia el oficio y publica su mensaje de reconocimiento. Cada ascenso posterior publica artesano_ascenso. El progreso es independiente para cada oficio.
 
 ### Sastre
 | Nivel | Rango | Epíteto |
@@ -302,4 +404,4 @@ Cada oficio tiene una progresión independiente de ocho niveles. El progreso de 
 | 7 | Maestro Ingeniero | El Señor de la Ingeniería |
 | 8 | Ingeniero Legendario | Aquel que Transforma lo Imposible |
 
-Los anuncios iniciales de estas especializaciones son plantillas administrativas: `/anuncios enviar sastre_novato`, `/anuncios enviar curtidor_novato`, `/anuncios enviar agricultor_novato`, `/anuncios enviar encantador_novato` y `/anuncios enviar ingeniero_novato`. La progresión automática y sus criterios de experiencia deberán implementarse en una etapa posterior.
+Los anuncios de inicio de cada especialización y el anuncio de ascenso se disparan automáticamente cuando corresponde. También pueden publicarse manualmente mediante `/anuncios enviar <id>`.
