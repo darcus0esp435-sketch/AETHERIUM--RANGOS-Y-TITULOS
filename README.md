@@ -405,3 +405,47 @@ La primera actividad válida inicia el oficio y publica su mensaje de reconocimi
 | 8 | Ingeniero Legendario | Aquel que Transforma lo Imposible |
 
 Los anuncios de inicio de cada especialización y el anuncio de ascenso se disparan automáticamente cuando corresponde. También pueden publicarse manualmente mediante `/anuncios enviar <id>`.
+
+## Ramas militares especiales
+
+Las ramas especiales son instituciones militares independientes de la jerarquía general del ejército. Sus rangos representan autoridad dentro de su propia institución y no conceden nobleza, títulos políticos ni ventajas de combate.
+
+### Guardia Real
+Su misión es proteger al Rey, la familia real, el palacio y la capital del reino.
+
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Aspirante de la Guardia Real | El Juramento ante la Corona |
+| 2 | Guardia Real | El Escudo de la Corona |
+| 3 | Guardia Real Veterano | El Guardián Experimentado |
+| 4 | Sargento de la Guardia Real | La Disciplina del Palacio |
+| 5 | Teniente de la Guardia Real | La Defensa de la Corona |
+| 6 | Capitán de la Guardia Real | El Mando de la Guardia |
+| 7 | Comandante de la Guardia Real | El Protector del Reino |
+| 8 | Lord Comandante de la Guardia Real | La Espada de la Corona |
+
+La Guardia Real responde ante la autoridad legítima de su reino. El Lord Comandante es su máxima autoridad militar, pero no reemplaza al Rey ni obtiene poder nobiliario por su rango.
+
+### Fuerzas Imperiales
+Su misión es defender al Imperio, sus territorios y sus legiones, bajo la autoridad del Emperador.
+
+| Nivel | Rango | Epíteto |
+|---:|---|---|
+| 1 | Legionario Imperial | El Primer Paso del Imperio |
+| 2 | Soldado Imperial | La Fuerza de las Legiones |
+| 3 | Centurión Imperial | El Mando de una Centuria |
+| 4 | Tribuno Imperial | La Voz de las Legiones |
+| 5 | Prefecto Imperial | El Guardián de las Provincias |
+| 6 | Legado Imperial | El Brazo del Emperador |
+| 7 | Mariscal Imperial | El Estratega del Imperio |
+| 8 | Alto Mariscal Imperial | La Máxima Autoridad Militar |
+
+El Alto Mariscal es la máxima autoridad militar imperial y responde ante el Emperador. Su rango no concede autoridad sobre la nobleza ni permite reemplazar la voluntad de la Corona Imperial.
+
+### Reconocimientos
+Los mensajes de reconocimiento están disponibles en `announcements.yml` y pueden publicarse con `/anuncios enviar <id>`.
+
+- Guardia Real: `aspirante_guardia_real_reconocido`, `guardia_real_reconocido`, `guardia_real_veterano_reconocido`, `sargento_guardia_real_reconocido`, `teniente_guardia_real_reconocido`, `capitan_guardia_real_reconocido`, `comandante_guardia_real_reconocido`, `lord_comandante_guardia_real_reconocido`.
+- Fuerzas Imperiales: `legionario_imperial_reconocido`, `soldado_imperial_reconocido`, `centurion_imperial_reconocido`, `tribuno_imperial_reconocido`, `prefecto_imperial_reconocido`, `legado_imperial_reconocido`, `mariscal_imperial_reconocido`, `alto_mariscal_imperial_reconocido`.
+
+**Estado:** jerarquías y mensajes documentados. La asignación de rangos, permisos, cadena de mando y ascensos dentro del plugin todavía requiere implementación.
