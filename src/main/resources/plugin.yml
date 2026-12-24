@@ -3,7 +3,8 @@ version: '${version}'
 main: com.aetherium.rangos.AetheriumRanksPlugin
 api-version: '1.21'
 author: Aevian
-description: Rangos honorificos, titulos sociales y jerarquia del equipo de AETHERIUM.
+description: Heraldos, jerarquia del equipo y progresion PvP del Coliseo de AETHERIUM.
+softdepend: [Vault]
 commands:
   rangos:
     description: Consulta tu rango honorifico de AETHERIUM.
@@ -17,6 +18,14 @@ commands:
     description: Administra la jerarquia y disciplina del equipo de AETHERIUM.
     usage: /ordenadmin <ascender|degradar|advertir|suspender|expulsar|ver|lista> ...
     permission: aetherium.orden.admin
+  coliseo:
+    description: Consulta rangos PvP, clasificacion y tributos del Coliseo.
+    usage: /coliseo [perfil|top|tributo|cobrar|ayuda]
+    aliases: [pvp, arena]
+  coliseoadmin:
+    description: Configura la zona oficial del Coliseo.
+    usage: /coliseoadmin <pos1|pos2|activar|desactivar>
+    permission: aetherium.coliseum.admin
 permissions:
   aetherium.rangos.admin:
     description: Administra los rangos honorificos y titulos sociales.
@@ -26,4 +35,7 @@ permissions:
     default: true
   aetherium.orden.admin:
     description: Administra la jerarquia del equipo y sus registros disciplinarios.
+    default: op
+  aetherium.coliseum.admin:
+    description: Configura la region de combate del Coliseo.
     default: op
